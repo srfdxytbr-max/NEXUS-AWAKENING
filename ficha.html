@@ -3362,19 +3362,20 @@ function atualizarPontos(){
 /*
    Vida inicial = 40.
 
-   Cada ponto de Vigor aumenta
-   o limite máximo de vida.
+   Até 10 pontos de Vigor:
+   Vida = 40 + (Vigor × 7)
 
-   Regra escolhida:
-   +5 de Vida por ponto de Vigor.
+   Acima de 10 pontos de Vigor:
+   Vida = 40 + (Vigor × 7) + Vigor²
 
    Exemplos:
 
-   Vigor 0 → 40 Vida
-   Vigor 1 → 45 Vida
-   Vigor 2 → 50 Vida
-   Vigor 5 → 65 Vida
-   Vigor 10 → 90 Vida
+   Vigor 0  → 40 Vida
+   Vigor 1  → 47 Vida
+   Vigor 5  → 75 Vida
+   Vigor 10 → 110 Vida
+   Vigor 11 → 238 Vida
+   Vigor 15 → 370 Vida
 */
 
 function atualizarVidaPorVigor(){
@@ -3392,12 +3393,26 @@ function atualizarVidaPorVigor(){
 
 
     const vidaPorVigor =
-        5;
+        7;
 
 
-    const novoLimite =
-        vidaBase +
-        (vigor * vidaPorVigor);
+    let novoLimite;
+
+
+    if(vigor > 10){
+
+        novoLimite =
+            vidaBase +
+            (vigor * vidaPorVigor) +
+            (vigor ** 2);
+
+    } else {
+
+        novoLimite =
+            vidaBase +
+            (vigor * vidaPorVigor);
+
+    }
 
 
     const limite =
@@ -3433,8 +3448,6 @@ function atualizarVidaPorVigor(){
     );
 
 }
-
-
     
 /* =====================================================
    EFEITOS — DEBUFFS / BUFFS
