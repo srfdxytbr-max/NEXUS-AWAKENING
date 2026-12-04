@@ -254,7 +254,17 @@ body.guest-mode footer{min-height:46px}
 
 <footer><span>Nexus Awakening · RPG</span><span class="sig">✦ &nbsp; O despertar começa aqui &nbsp; ✦</span></footer>
 </div>
-<div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
+<section id="nexusInternalView" aria-label="Área interna do Nexus" hidden><div class="internal-toolbar"><button type="button" id="internalHome">← Início</button><div><button type="button" data-internal="livro.html">O Livro</button><button type="button" data-internal="ficha.html">Ficha</button></div><button type="button" id="internalLogout">Desconectar</button></div><iframe id="nexusInternalFrame" title="Conteúdo do Nexus"></iframe></section>
+<style>
+#nexusInternalView{position:fixed;inset:0;z-index:80;background:#08050f;display:flex;flex-direction:column}
+#nexusInternalView[hidden]{display:none}
+.internal-toolbar{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(15,8,25,.97);border-bottom:1px solid rgba(220,190,255,.2);font:12px Manrope,sans-serif}
+.internal-toolbar div{display:flex;gap:8px}
+.internal-toolbar button{border:1px solid rgba(220,190,255,.25);border-radius:9px;padding:9px 13px;color:#ead9ff;background:#21142f;cursor:pointer}
+.internal-toolbar button:hover{background:#39204f}
+#nexusInternalFrame{width:100%;height:calc(100% - 58px);flex:1;border:0;background:#08050f}
+@media(max-width:520px){.internal-toolbar{padding:7px;gap:5px}.internal-toolbar button{padding:8px;font-size:10px}}
+</style><div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
 <audio id="musica" preload="none" loop><source src="Dark Acoustic Guitar Instrumental Beat 2018 Betrayed - Ryini Beats (youtube).mp3" type="audio/mpeg"></audio>
 <script src="auth.js?v=20261204-name-color-light2"></script>
 <script>
@@ -268,7 +278,15 @@ body.guest-mode footer{min-height:46px}
  const revealItems=document.querySelectorAll('.reveal');
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item));}else revealItems.forEach(item=>item.classList.add('visible'));
  const transition=document.getElementById('entryTransition');
- document.querySelectorAll('a[href$=".html"]').forEach(link=>link.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const target=link.getAttribute('href');if(!target||target.startsWith('#'))return;event.preventDefault();transition.classList.add('active');setTimeout(()=>location.href=target,650);}));
+ const internalView=document.getElementById('nexusInternalView'),internalFrame=document.getElementById('nexusInternalFrame');
+ function openInternal(target){if(!window.NexusAuth?.current()){location.href='login.html?next='+encodeURIComponent(target);return;}internalView.hidden=false;document.body.style.overflow='hidden';internalFrame.src=target;}
+ function closeInternal(){internalView.hidden=true;internalFrame.src='about:blank';document.body.style.overflow='';}
+ document.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openInternal(link.getAttribute('href'));}));
+ document.querySelectorAll('[data-internal]').forEach(button=>button.addEventListener('click',()=>openInternal(button.dataset.internal)));
+ document.getElementById('internalHome').addEventListener('click',closeInternal);
+ document.getElementById('internalLogout').addEventListener('click',()=>window.NexusAuth?.logout());
+ internalFrame.addEventListener('load',()=>{try{const doc=internalFrame.contentDocument;doc.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();openInternal(a.getAttribute('href'));});});doc.querySelectorAll('a[href="index.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();closeInternal();});});}catch(e){}});
+ document.querySelectorAll('a[href$="login.html"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();location.href='login.html';}));
  const backTop=document.getElementById('backTop');addEventListener('scroll',()=>backTop.classList.toggle('visible',scrollY>500),{passive:true});backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
  const sessionAt=new Date('2026-12-12T15:30:00-03:00').getTime();
