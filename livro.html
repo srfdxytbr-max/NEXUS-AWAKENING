@@ -1401,6 +1401,295 @@ body::after{
  background:linear-gradient(to top,rgba(4,3,9,.94),rgba(7,4,13,.28) 58%,rgba(8,5,14,.12));
 }
 
+
+/* =========================================================
+   NEXUS AWAKENING — ORNAMENTAÇÃO COMPLETA DO LIVRO
+   Camada exclusivamente visual. Todo o conteúdo textual original
+   permanece intacto.
+========================================================= */
+:root{
+ --book-violet:#bd8cdb;
+ --book-lilac:#ead9f7;
+ --book-muted:#b8a8c5;
+ --book-glow:rgba(183,125,219,.24);
+ --book-border:rgba(203,161,229,.23);
+}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{
+ position:relative;
+ isolation:isolate;
+ background:#080611;
+}
+body::before{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ content:"";
+ pointer-events:none;
+ background:
+  radial-gradient(ellipse at 14% 16%,rgba(112,62,145,.25),transparent 34%),
+  radial-gradient(ellipse at 87% 42%,rgba(53,65,111,.20),transparent 36%),
+  radial-gradient(ellipse at 47% 92%,rgba(111,62,139,.19),transparent 40%),
+  radial-gradient(1px 1px at 7% 22%,rgba(244,226,255,.7) 50%,transparent 100%),
+  radial-gradient(1px 1px at 19% 71%,rgba(226,203,245,.52) 50%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 44% 13%,rgba(244,226,255,.62) 50%,transparent 100%),
+  radial-gradient(1px 1px at 69% 64%,rgba(226,203,245,.55) 50%,transparent 100%),
+  radial-gradient(1px 1px at 91% 19%,rgba(244,226,255,.55) 50%,transparent 100%),
+  linear-gradient(145deg,#090611 0%,#160e20 48%,#090914 100%);
+ background-size:100% 100%;
+ animation:bookNebulaDrift 36s ease-in-out infinite alternate;
+}
+body::after{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ content:"";
+ pointer-events:none;
+ opacity:.28;
+ background:
+  repeating-linear-gradient(115deg,transparent 0 110px,rgba(207,172,229,.018) 111px,transparent 113px 220px),
+  radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%);
+}
+@keyframes bookNebulaDrift{
+ from{transform:scale(1);filter:hue-rotate(-5deg) brightness(.88)}
+ to{transform:scale(1.09);filter:hue-rotate(8deg) brightness(1.08)}
+}
+/* Barra de leitura */
+.progress{height:3px;box-shadow:0 0 18px rgba(182,117,220,.22)}
+.progress-bar{background:linear-gradient(90deg,#6d3294,#bd83df,#f0dfff);box-shadow:0 0 18px rgba(195,137,229,.85)}
+/* Capa */
+.cover{
+ min-height:100svh;
+ overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(104,53,139,.18),transparent 52%),
+  linear-gradient(180deg,rgba(7,4,12,.06),rgba(7,4,12,.38));
+}
+.cover::before{
+ width:min(780px,95vw);
+ height:min(780px,95vw);
+ border:1px solid rgba(211,176,235,.10);
+ border-radius:50%;
+ background:
+  radial-gradient(circle,rgba(133,74,168,.17),rgba(91,49,119,.07) 42%,transparent 69%);
+ box-shadow:0 0 90px rgba(134,76,171,.12),inset 0 0 80px rgba(190,145,220,.06);
+ animation:coverAura 9s ease-in-out infinite alternate;
+}
+.cover::after{
+ content:"";
+ position:absolute;
+ inset:7% 5%;
+ border:1px solid rgba(208,174,231,.11);
+ pointer-events:none;
+ mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);
+}
+@keyframes coverAura{from{transform:scale(.94);opacity:.65}to{transform:scale(1.06);opacity:1}}
+.cover-content{
+ width:min(900px,100%);
+ padding:clamp(28px,5vw,68px);
+ border:1px solid rgba(202,160,228,.14);
+ background:linear-gradient(145deg,rgba(18,10,27,.28),rgba(9,6,15,.12));
+ box-shadow:0 25px 100px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035);
+ backdrop-filter:blur(5px);
+}
+.cover-small{color:#d6b4eb;letter-spacing:.48em;text-shadow:0 0 18px rgba(194,140,225,.4)}
+.cover h1{color:#f4eafa;text-shadow:0 0 18px rgba(210,166,237,.45),0 0 70px rgba(130,62,170,.35)}
+.cover h2{color:#c99be3;letter-spacing:.62em;text-shadow:0 0 22px rgba(178,112,215,.4)}
+.cover-line{width:min(270px,55vw);height:1px;background:linear-gradient(90deg,transparent,#e4c4f5,transparent);box-shadow:0 0 20px rgba(192,131,225,.5)}
+.cover-description{color:#d6c9df;line-height:2.15}
+.scroll-indicator{color:#d6c0e4;letter-spacing:.25em}
+.scroll-indicator img{filter:drop-shadow(0 0 13px rgba(205,151,235,.8))}
+/* Sumário */
+#sumario{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(180deg,rgba(8,5,14,.15),rgba(15,9,22,.38),rgba(8,5,14,.12));
+}
+#sumario::before,#sumario::after{
+ content:"";
+ position:absolute;
+ left:50%;
+ width:min(760px,90vw);
+ height:1px;
+ transform:translateX(-50%);
+ background:linear-gradient(90deg,transparent,rgba(206,165,232,.42),transparent);
+}
+#sumario::before{top:48px}
+#sumario::after{bottom:48px}
+.summary{position:relative;z-index:1}
+.section-label{color:#c49add;letter-spacing:.5em;text-shadow:0 0 18px rgba(183,121,219,.35)}
+.summary h2{color:#f2e7f8;text-shadow:0 0 30px rgba(179,119,216,.22)}
+.summary-subtitle{color:#c8bbd2;line-height:2}
+.chapter-grid{gap:16px}
+.chapter-button{
+ min-height:112px;
+ padding:24px 26px;
+ border:1px solid var(--book-border);
+ border-radius:14px;
+ background:linear-gradient(135deg,rgba(34,21,47,.88),rgba(12,8,19,.91));
+ box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045);
+ backdrop-filter:blur(13px);
+}
+.chapter-button::before{
+ width:2px;
+ background:linear-gradient(180deg,transparent,#c89ae5,#8b51ad,transparent);
+}
+.chapter-button::after{
+ width:230px;height:230px;
+ right:-130px;bottom:-145px;
+ background:radial-gradient(circle,rgba(172,107,211,.2),transparent 70%);
+}
+.chapter-button:hover{
+ transform:translateY(-5px) scale(1.012);
+ border-color:rgba(222,187,243,.62);
+ box-shadow:0 20px 48px rgba(0,0,0,.32),0 0 30px rgba(150,89,190,.14);
+}
+.chapter-number{color:#d4a9eb;text-shadow:0 0 18px rgba(196,139,229,.48)}
+.chapter-info strong{color:#f1e6f7}
+.chapter-info span{color:#c2b5cb}
+/* Capítulos — painéis de leitura */
+.chapter{
+ width:min(1120px,calc(100% - 48px));
+ margin:0 auto 110px;
+ padding:clamp(42px,7vw,92px) clamp(24px,7vw,90px);
+ border:1px solid rgba(194,151,220,.21);
+ border-radius:19px;
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(111,64,141,.13),transparent 38%),
+  linear-gradient(145deg,rgba(21,14,30,.94),rgba(9,6,15,.96));
+ box-shadow:0 28px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.045);
+ backdrop-filter:blur(15px);
+}
+.chapter::before{
+ left:8%;right:8%;height:1px;
+ background:linear-gradient(90deg,transparent,#d5b1ec,rgba(144,89,174,.55),transparent);
+}
+.chapter::after{
+ width:420px;height:420px;
+ top:-260px;right:-220px;
+ background:radial-gradient(circle,rgba(142,86,176,.15),transparent 70%);
+}
+.chapter-header{
+ position:relative;
+ padding-bottom:38px;
+ margin-bottom:48px;
+}
+.chapter-header::after{
+ content:"✧     ✦     ✧";
+ position:absolute;
+ left:50%;bottom:0;
+ transform:translateX(-50%);
+ color:rgba(205,165,230,.72);
+ font-size:13px;
+ letter-spacing:12px;
+ white-space:nowrap;
+}
+.chapter-label{color:#d0a5e8;letter-spacing:.42em}
+.chapter h2{color:#f1e5f8;text-shadow:0 0 25px rgba(186,128,220,.2)}
+.chapter-opening{color:#d0c2d8;line-height:2.1}
+.chapter h3{
+ position:relative;
+ margin-top:58px;
+ padding:0 0 13px 18px;
+ border-bottom:1px solid rgba(197,150,224,.2);
+ color:#d7b1ec;
+}
+.chapter h3::before{
+ content:"";
+ position:absolute;
+ left:0;top:2px;bottom:14px;width:2px;
+ border-radius:2px;
+ background:linear-gradient(180deg,#e5c8f6,#8b4daf);
+ box-shadow:0 0 12px rgba(189,131,222,.55);
+}
+.chapter h4{color:#e0c6ef}
+.chapter p,.chapter li{color:#d0c5d8;line-height:2.05}
+.chapter strong{color:#f0e3f7}
+.chapter em{color:#d6b6e7}
+.quote{
+ position:relative;
+ margin:38px 0;
+ padding:25px 30px 25px 34px;
+ border:1px solid rgba(192,143,220,.18);
+ border-left:2px solid #b57bd5;
+ border-radius:0 13px 13px 0;
+ background:linear-gradient(100deg,rgba(115,65,145,.17),rgba(28,17,38,.18));
+ box-shadow:inset 0 1px rgba(255,255,255,.035);
+}
+.info-card{
+ border:1px solid rgba(194,147,222,.22);
+ border-radius:14px;
+ background:linear-gradient(145deg,rgba(43,27,56,.58),rgba(17,11,24,.66));
+ box-shadow:0 14px 38px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.04);
+}
+.table-wrapper{
+ border:1px solid rgba(194,147,222,.2);
+ border-radius:12px;
+ box-shadow:0 12px 34px rgba(0,0,0,.18);
+}
+.chapter table{border-collapse:separate;border-spacing:0}
+.chapter th{background:linear-gradient(120deg,rgba(105,57,133,.35),rgba(51,31,67,.55));color:#ead8f4}
+.chapter td{border-color:rgba(213,187,229,.09)}
+.chapter tr:hover td{background:rgba(146,87,177,.1)}
+.chapter li::marker{color:#c18bdd}
+.back-button{
+ border-radius:999px;
+ border-color:rgba(201,158,226,.38);
+ background:linear-gradient(135deg,rgba(60,36,77,.65),rgba(25,15,34,.8));
+ color:#e2c9f0;
+ box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+.back-button:hover{border-color:#e0c2f3;box-shadow:0 0 28px rgba(177,116,215,.22)}
+.home-portal{
+ top:22px;left:22px;
+ padding:11px 17px;
+ border-radius:999px;
+ border:1px solid rgba(205,165,231,.28);
+ background:rgba(11,7,17,.72);
+ color:#e6d5f1;
+ backdrop-filter:blur(16px);
+ box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+.home-portal:hover{border-color:rgba(226,194,244,.7);box-shadow:0 0 24px rgba(178,116,214,.18)}
+footer{
+ position:relative;
+ padding:85px 20px 110px;
+ color:#aa9bb5;
+}
+footer::before{
+ content:"✧     ✦     ✧";
+ display:block;
+ margin-bottom:22px;
+ color:#c39bdf;
+ letter-spacing:13px;
+ font-size:14px;
+}
+footer span{color:#d2b0e8}
+.music-button{
+ border:1px solid rgba(203,160,229,.38);
+ border-radius:999px;
+ background:rgba(17,10,25,.88);
+ color:#eadcf4;
+ box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 22px rgba(160,96,198,.1);
+ backdrop-filter:blur(15px);
+ transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.music-button:hover{transform:translateY(-3px);border-color:#e2c3f4;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 26px rgba(174,113,211,.2)}
+@media(max-width:700px){
+ .cover-content{padding:30px 18px}
+ .cover h2{letter-spacing:.35em}
+ .chapter{width:calc(100% - 22px);margin-bottom:58px;padding:45px 21px;border-radius:15px}
+ .chapter-header{margin-bottom:38px;padding-bottom:30px}
+ .chapter h3{margin-top:43px}
+ .chapter-button{border-radius:12px;padding:18px}
+ .home-portal{top:12px;left:12px}
+ .quote{padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,.cover::before{animation:none!important}
+ .chapter-button,.home-portal,.music-button{transition:none!important}
+}
+
 </style>
 
 </head>
