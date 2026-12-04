@@ -1230,6 +1230,14 @@ footer span{
 
 
 <body data-nexus-protected>
+<script>
+(function(){
+ try {
+  var account=JSON.parse(localStorage.getItem('nexusAwakening.session.v1')||'null');
+  if(!account || !account.id){location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()));}
+ } catch(e) {location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()));}
+})();
+</script>
 <a class="home-portal" href="index.html" aria-label="Voltar ao início do Nexus Awakening">← &nbsp; VOLTAR AO PORTAL</a>
 
 <!-- =======================================================
