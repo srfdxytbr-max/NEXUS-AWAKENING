@@ -12,7 +12,8 @@
   document.body.classList.toggle('guest-mode',!user);
   const greeting=document.getElementById('welcomeGreeting');
   if(greeting){
-   greeting.textContent=user?'Olá, '+user.name:'';
+   greeting.replaceChildren();
+    if(user){greeting.append(document.createTextNode('Olá, '));const name=document.createElement('span');name.className='welcome-name';name.textContent=user.name;greeting.append(name);}
    greeting.hidden=!user;
    greeting.style.display=user?'block':'none';
   }
