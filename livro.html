@@ -1751,6 +1751,38 @@ footer span{color:#d2b0e8}
 @media(max-width:700px){.book-emblem-zone{width:158px;height:158px;margin-bottom:13px}.cover h1{font-size:clamp(42px,12vw,68px)!important;letter-spacing:.12em!important;margin-left:.12em!important}}
 @media(prefers-reduced-motion:reduce){.book-emblem-zone::before,.book-emblem-zone::after,.book-emblem,.book-emblem-glow{animation:none!important}}
 
+
+/* Capa: mesma marca e tipografia do menu principal */
+.cover .book-emblem-zone{
+ width:clamp(190px,25vw,300px)!important;
+ height:clamp(190px,25vw,300px)!important;
+ position:relative!important;
+ display:grid!important;
+ place-items:center!important;
+ margin:0 auto 8px!important;
+}
+.cover .book-emblem-zone::before,.cover .book-emblem-zone::after{
+ content:""!important;position:absolute!important;border:1px solid rgba(220,190,255,.15)!important;
+ border-radius:50%!important;inset:3%!important;animation:orbit 28s linear infinite!important;
+}
+.cover .book-emblem-zone::after{inset:-7%!important;border-style:dashed!important;border-color:rgba(220,190,255,.12)!important;animation-direction:reverse!important;animation-duration:48s!important}
+.cover .book-emblem-zone .emblem-glow{position:absolute!important;inset:20%!important;border-radius:50%!important;background:#b36af0!important;filter:blur(75px)!important;opacity:.28!important;animation:pulse 5s ease-in-out infinite!important}
+.cover .book-emblem-zone .book-emblem{width:83%!important;height:83%!important;position:relative!important;z-index:1!important;object-fit:contain!important;filter:drop-shadow(0 0 18px #bb83f0a6) drop-shadow(0 0 55px #9b4cd45c)!important;animation:float 7s ease-in-out infinite!important}
+.cover h1{
+ font-family:Cinzel,Georgia,serif!important;
+ font-size:clamp(43px,8vw,94px)!important;
+ font-weight:400!important;
+ letter-spacing:.19em!important;
+ line-height:1!important;
+ margin:8px 0 0 .19em!important;
+ text-shadow:0 0 40px #b879ff40!important;
+}
+@media(max-width:700px){
+ .cover .book-emblem-zone{width:205px!important;height:205px!important;margin-bottom:8px!important}
+ .cover h1{font-size:clamp(42px,12vw,68px)!important;letter-spacing:.12em!important;margin-left:.12em!important}
+}
+@media(prefers-reduced-motion:reduce){.cover .book-emblem-zone::before,.cover .book-emblem-zone::after,.cover .book-emblem,.cover .book-emblem-zone .emblem-glow{animation:none!important}}
+
 </style>
 
 <style id="book-visual-fix">
