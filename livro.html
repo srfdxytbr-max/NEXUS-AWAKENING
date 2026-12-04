@@ -1692,10 +1692,50 @@ footer span{color:#d2b0e8}
 
 </style>
 
+<style id="book-visual-fix">
+/* Nexus Book visual layer — explicit stacking so the effects remain visible */
+html{scroll-behavior:smooth}
+body{background:#100a19!important;isolation:isolate}
+body::before{z-index:-3!important;opacity:1!important;filter:brightness(1.12) saturate(1.12)!important}
+body::after{z-index:-2!important;opacity:.48!important}
+#bookSky{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.95}
+.cover,.summary,.chapter,footer,.progress,.home-portal{position:relative;z-index:5}
+.cover{background:radial-gradient(ellipse at 50% 45%,rgba(147,91,186,.22),transparent 60%),linear-gradient(180deg,rgba(11,7,18,.04),rgba(11,7,18,.18))!important}
+.cover-content{border:1px solid rgba(218,185,244,.2)!important;background:linear-gradient(145deg,rgba(38,23,52,.4),rgba(15,9,24,.24))!important;box-shadow:0 20px 80px rgba(0,0,0,.18),0 0 55px rgba(158,100,196,.12)!important;backdrop-filter:blur(8px)}
+.cover h1{color:#f7edff!important;text-shadow:0 0 24px rgba(220,179,250,.65),0 0 85px rgba(151,83,190,.42)!important}
+.cover h2{color:#d9b1f2!important;text-shadow:0 0 25px rgba(198,139,233,.48)!important}
+#sumario{background:linear-gradient(180deg,rgba(16,9,25,.12),rgba(25,14,36,.34),rgba(16,9,25,.12))!important}
+.chapter-button{border-radius:16px!important;border:1px solid rgba(214,176,240,.32)!important;background:linear-gradient(135deg,rgba(48,30,65,.91),rgba(19,12,29,.92))!important;box-shadow:0 14px 40px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)!important;backdrop-filter:blur(14px)}
+.chapter-button:hover{transform:translateY(-5px)!important;border-color:rgba(235,210,251,.75)!important;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 32px rgba(174,115,215,.2)!important}
+.chapter{border:1px solid rgba(211,173,237,.25)!important;background:linear-gradient(145deg,rgba(31,20,43,.94),rgba(13,9,20,.96))!important;box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.05)!important;backdrop-filter:blur(16px)}
+.chapter-header{padding-bottom:30px;border-bottom:1px solid rgba(214,177,238,.2)}
+.chapter h2,.chapter h3,.chapter h4{color:#ead7f8!important;text-shadow:0 0 22px rgba(185,128,221,.2)}
+.chapter h3{border-bottom:1px solid rgba(208,169,235,.2)}
+.info-card,.quote{border:1px solid rgba(209,169,237,.25)!important;background:linear-gradient(135deg,rgba(65,41,83,.48),rgba(23,15,33,.75))!important;border-radius:14px!important;box-shadow:0 12px 35px rgba(0,0,0,.2)!important}
+.home-portal{z-index:8!important;border-radius:999px!important;background:rgba(18,11,28,.78)!important;border:1px solid rgba(216,182,242,.4)!important;backdrop-filter:blur(15px)}
+.sound{position:fixed!important;left:24px!important;right:auto!important;bottom:22px!important;z-index:30!important;display:flex!important;align-items:center;gap:10px;margin:0!important}
+.sound .music-indicator{display:flex;align-items:center;justify-content:center;gap:9px;min-width:42px;height:42px;padding:0 12px;border:1px solid rgba(221,190,255,.55);border-radius:13px;background:rgba(19,10,31,.92);backdrop-filter:blur(16px);color:#f0ddff;box-shadow:0 8px 30px rgba(0,0,0,.38),0 0 22px rgba(183,122,255,.16);cursor:pointer}
+.sound #musicLabel{font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.sound .equalizer{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:15px;height:17px;margin:0}
+.sound .equalizer i{width:3px;height:5px;border-radius:3px;background:#c99bff;transform-origin:center}
+.sound.playing .equalizer i{animation:bookEq .65s ease-in-out infinite alternate}
+.sound.playing .equalizer i:nth-child(2){animation-delay:.16s}
+.sound.playing .equalizer i:nth-child(3){animation-delay:.32s}
+@keyframes bookEq{to{height:15px}}
+.sound .music-pause{width:43px;height:43px;flex:0 0 43px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9b5bd0,#592a91);border:1px solid #d8b5ff;color:#fff;font-size:16px;box-shadow:0 0 18px #a66be65c,inset 0 1px 4px #ffffff30;cursor:pointer}
+.sound .music-pause:hover{transform:scale(1.08);box-shadow:0 0 27px #b77aff99}
+.book-ripple{position:fixed;z-index:29;pointer-events:none;width:16px;height:16px;border:1px solid rgba(231,204,255,.8);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(195,139,241,.3);animation:bookRipple 1.65s cubic-bezier(.16,.68,.3,1) forwards}
+.book-ripple::before,.book-ripple::after{content:"";position:absolute;inset:-7px;border:1px solid rgba(210,173,246,.4);border-radius:50%;animation:bookRipple 1.65s .13s cubic-bezier(.16,.68,.3,1) forwards}
+.book-ripple::after{inset:-15px;animation-delay:.26s;opacity:.65}
+@keyframes bookRipple{from{opacity:.8;transform:scale(.15)}to{opacity:0;transform:scale(4.8)}}
+@media(max-width:700px){.sound{left:14px!important;bottom:14px!important;gap:8px}.sound .music-pause{width:40px;height:40px;flex-basis:40px}.sound .music-indicator{height:40px}.chapter{width:calc(100% - 22px)!important}}
+@media(prefers-reduced-motion:reduce){body::before,#bookSky{animation:none!important}.book-ripple{animation-duration:.01ms}}
+</style>
 </head>
 
 
 <body data-nexus-protected>
+<canvas id="bookSky" aria-hidden="true"></canvas>
 <script>
 (function(){
  try {
@@ -11369,75 +11409,88 @@ document.querySelectorAll(
 </audio>
 
 
-<button
-    id="music-button"
-    class="music-button"
-    onclick="alternarMusicaLivro()"
->
-
-    🎸 Tocar música
-
-</button>
+<div class="sound" id="soundControl">
+ <button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false">
+  <span class="equalizer"><i></i><i></i><i></i></span>
+  <span id="musicLabel" hidden>Trilha sonora</span>
+ </button>
+ <button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música" title="Reproduzir música"><span id="musicPauseIcon">▶</span></button>
+</div>
 
 
 <script>
-
-const musicaLivro =
-    document.getElementById("musica-livro");
-
-const musicButton =
-    document.getElementById("music-button");
-
-let musicaLivroTocando = false;
-
-
-function alternarMusicaLivro(){
-
-    if(!musicaLivroTocando){
-
-        musicaLivro.volume = 0.35;
-
-        const tentativa =
-            musicaLivro.play();
-
-        if(tentativa !== undefined){
-
-            tentativa
-                .then(function(){
-
-                    musicaLivroTocando = true;
-
-                    musicButton.innerHTML =
-                        "🔊 Música ligada";
-
-                })
-
-                .catch(function(){
-
-                    alert(
-                        "Não foi possível iniciar a música. Verifique se o arquivo MP3 está na mesma pasta do livro.html."
-                    );
-
-                });
-
-        }
-
-    }else{
-
-        musicaLivro.pause();
-
-        musicaLivroTocando = false;
-
-        musicButton.innerHTML =
-            "🎸 Tocar música";
-
-    }
-
-}
-
+(()=>{
+ const audio=document.getElementById('musica-livro');
+ const control=document.getElementById('soundControl');
+ const label=document.getElementById('musicLabel');
+ const indicator=document.getElementById('musicButton');
+ const toggle=document.getElementById('musicPauseButton');
+ const icon=document.getElementById('musicPauseIcon');
+ function sync(){
+  const playing=!audio.paused&&!audio.ended;
+  control.classList.toggle('playing',playing);
+  icon.textContent=playing?'Ⅱ':'▶';
+  toggle.setAttribute('aria-label',playing?'Pausar música':'Reproduzir música');
+  toggle.title=playing?'Pausar música':'Reproduzir música';
+ }
+ indicator.addEventListener('click',()=>{
+  label.hidden=!label.hidden;
+  indicator.setAttribute('aria-expanded',String(!label.hidden));
+ });
+ toggle.addEventListener('click',async()=>{
+  if(audio.paused){
+   audio.volume=.35;icon.textContent='…';
+   try{await audio.play()}catch(e){
+    label.textContent='Áudio indisponível';label.hidden=false;
+    indicator.setAttribute('aria-expanded','true');
+   }
+  }else audio.pause();
+  sync();
+ });
+ audio.addEventListener('play',sync);
+ audio.addEventListener('pause',sync);
+ audio.addEventListener('ended',sync);
+ audio.addEventListener('error',()=>{
+  label.textContent='Áudio indisponível';label.hidden=false;
+  indicator.setAttribute('aria-expanded','true');
+ });
+ sync();
+})();
 </script>
 
-<script src="auth.js"></script></body>
+<script src="auth.js"></script><script>
+(()=>{
+ const canvas=document.getElementById('bookSky');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,stars=[];
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(240,Math.max(90,Math.floor(w*h/4200)));
+  stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.35,a:.28+Math.random()*.62,s:.0015+Math.random()*.007,p:Math.random()*Math.PI*2}));
+ }
+ function draw(t){
+  ctx.clearRect(0,0,w,h);
+  for(const s of stars){
+   const tw=.55+.45*Math.sin(t*s.s+s.p);
+   ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+   ctx.fillStyle='rgba(239,220,255,'+(s.a*tw)+')';
+   ctx.shadowBlur=s.r>1?10:5;ctx.shadowColor='#c99aff';ctx.fill();
+  }
+  ctx.shadowBlur=0;requestAnimationFrame(draw);
+ }
+ resize();window.addEventListener('resize',resize,{passive:true});requestAnimationFrame(draw);
+ document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a,button'))return;
+  const wave=document.createElement('span');wave.className='book-ripple';
+  wave.style.left=e.clientX+'px';wave.style.top=e.clientY+'px';
+  document.body.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+ },{passive:true});
+})();
+</script>
+</body>
 
 </html>
 
