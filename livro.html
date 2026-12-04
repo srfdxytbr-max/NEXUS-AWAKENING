@@ -1839,6 +1839,24 @@ footer span{color:#d2b0e8}
 }
 @media(prefers-reduced-motion:reduce){.scroll-indicator .scroll-mouse-wheel{animation:none!important}}
 
+
+/* Fundo compartilhado com o menu principal: mesmas cores, nebulosas e céu */
+body{margin:0!important;min-height:100vh;overflow-x:hidden;background:#090611!important;color:#f8f2ff;font-family:Manrope,sans-serif;isolation:auto!important}
+body::before{content:""!important;position:fixed!important;inset:0!important;z-index:-4!important;pointer-events:none!important;background:radial-gradient(ellipse at 50% 44%,#2b1747 0%,#150d25 34%,#090611 72%,#06040a 100%)!important;opacity:1!important;filter:none!important;animation:none!important}
+body::after{content:none!important}
+#bookSky{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:-2!important;display:block!important;pointer-events:none!important;opacity:1!important}
+.book-nebula{position:fixed!important;z-index:-3!important;pointer-events:none!important;border-radius:50%!important;filter:blur(90px)!important;opacity:.14!important;animation:nebulaFloat 22s ease-in-out infinite alternate!important}
+.book-nebula.a{width:55vw!important;height:45vw!important;left:-20vw!important;top:15vh!important;background:#7439a7!important}
+.book-nebula.b{width:48vw!important;height:48vw!important;right:-18vw!important;bottom:-18vh!important;background:#47216f!important;animation-delay:-8s!important}
+.book-nebula.c{width:25vw!important;height:35vw!important;left:42vw!important;top:48vh!important;background:#9a58bd!important;opacity:.10!important;animation-delay:-4s!important}
+@keyframes nebulaFloat{from{transform:translate3d(-2%,0,0) scale(.96)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+.book-grain{position:fixed!important;inset:0!important;z-index:5!important;pointer-events:none!important;opacity:.055!important;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")!important}
+.book-shooting-star{position:fixed!important;z-index:-1!important;width:150px!important;height:1px!important;background:linear-gradient(90deg,rgba(230,204,255,0),rgba(230,204,255,.18) 58%,#f4eaff 100%)!important;filter:drop-shadow(0 0 5px #d7aaff)!important;transform:rotate(35deg)!important;transform-origin:right center!important;opacity:0!important;animation:shoot 8s linear infinite!important;pointer-events:none!important}
+.book-shooting-star.two{animation-delay:4s!important}
+.cover{background:transparent!important}
+@media(max-width:700px){.book-nebula.a{width:85vw!important;height:75vw!important}.book-nebula.b{width:75vw!important;height:75vw!important}}
+@media(prefers-reduced-motion:reduce){.book-nebula,.book-shooting-star{animation:none!important}}
+
 </style>
 
 <style id="book-visual-fix">
@@ -1896,6 +1914,9 @@ body>.progress,body>.cover,body>#sumario,body>.chapter,body>footer,body>.home-po
 
 <body data-nexus-protected>
 <canvas id="bookSky" aria-hidden="true"></canvas>
+<div class="nebula a book-nebula"></div><div class="nebula b book-nebula"></div><div class="nebula c book-nebula"></div>
+<div class="grain book-grain"></div>
+<div class="shooting-star one book-shooting-star"></div><div class="shooting-star two book-shooting-star"></div>
 <script>
 (function(){
  try {
