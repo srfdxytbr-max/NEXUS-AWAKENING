@@ -1783,6 +1783,62 @@ footer span{color:#d2b0e8}
 }
 @media(prefers-reduced-motion:reduce){.cover .book-emblem-zone::before,.cover .book-emblem-zone::after,.cover .book-emblem,.cover .book-emblem-zone .emblem-glow{animation:none!important}}
 
+
+/* Indicador de rolagem minimalista: apenas a rodinha se movimenta */
+.scroll-indicator{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:15px!important;
+ opacity:.9!important;
+ text-decoration:none!important;
+}
+.scroll-indicator .scroll-mouse{
+ position:relative!important;
+ display:block!important;
+ width:25px!important;
+ height:42px!important;
+ box-sizing:border-box!important;
+ border:1.6px solid rgba(232,211,250,.88)!important;
+ border-radius:15px!important;
+ background:rgba(23,13,35,.28)!important;
+ box-shadow:0 0 16px rgba(180,125,220,.18),inset 0 0 10px rgba(180,125,220,.08)!important;
+}
+.scroll-indicator .scroll-mouse-wheel{
+ position:absolute!important;
+ top:8px!important;
+ left:50%!important;
+ width:3px!important;
+ height:7px!important;
+ border-radius:4px!important;
+ background:#ead7ff!important;
+ box-shadow:0 0 8px rgba(218,180,255,.9)!important;
+ transform:translateX(-50%)!important;
+ animation:mouseWheelScroll 1.35s ease-in-out infinite!important;
+}
+@keyframes mouseWheelScroll{
+ 0%{top:7px;opacity:0;transform:translate(-50%,0)}
+ 20%{opacity:1}
+ 75%{opacity:1}
+ 100%{top:25px;opacity:0;transform:translate(-50%,0)}
+}
+.scroll-indicator .scroll-caption{
+ color:#e4d3f2!important;
+ font-family:inherit!important;
+ font-size:10px!important;
+ font-weight:500!important;
+ letter-spacing:.24em!important;
+ text-transform:uppercase!important;
+ line-height:1.5!important;
+}
+.scroll-indicator:hover{opacity:1!important}
+.scroll-indicator:hover .scroll-mouse{
+ border-color:rgba(245,230,255,.98)!important;
+ box-shadow:0 0 22px rgba(190,139,229,.3),inset 0 0 12px rgba(180,125,220,.12)!important;
+}
+@media(prefers-reduced-motion:reduce){.scroll-indicator .scroll-mouse-wheel{animation:none!important}}
+
 </style>
 
 <style id="book-visual-fix">
@@ -1905,13 +1961,12 @@ body>.progress,body>.cover,body>#sumario,body>.chapter,body>footer,body>.home-po
         aria-label="Ir para o sumário"
     >
 
-        <img
-            src="https://cdn.dribbble.com/userupload/21912385/file/original-3b2730a6850b7c4e28680b46c054f886.gif"
-            alt="Descer"
-        >
+        <span class="scroll-mouse" aria-hidden="true">
+            <span class="scroll-mouse-wheel"></span>
+        </span>
 
-        <span>
-            DESLIZE PARA BAIXO
+        <span class="scroll-caption">
+            Deslize para baixo
         </span>
 
     </a>
