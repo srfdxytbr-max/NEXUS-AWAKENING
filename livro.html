@@ -1907,6 +1907,29 @@ body::after{content:none!important}
  .cover .scroll-indicator{gap:8px!important}
 }
 
+
+/* Efeitos atmosféricos do menu reproduzidos no Livro */
+.book-shooting-star{
+ position:fixed!important;z-index:1!important;pointer-events:none!important;
+ width:150px!important;height:1px!important;
+ background:linear-gradient(90deg,rgba(230,204,255,0),rgba(230,204,255,.18) 58%,#f4eaff 100%)!important;
+ filter:drop-shadow(0 0 5px #d7aaff)!important;
+ transform:rotate(35deg)!important;transform-origin:right center!important;
+ opacity:0!important;animation:shoot 8s linear infinite!important;
+}
+.book-shooting-star.one{top:18%!important;left:-15%!important;animation-delay:2s!important}
+.book-shooting-star.two{top:57%!important;left:-20%!important;animation-delay:6.5s!important;animation-duration:11s!important}
+.book-shooting-star.three{top:35%!important;left:-20%!important;animation-delay:10s!important;animation-duration:9.5s!important}
+.book-shooting-star.four{top:76%!important;left:-20%!important;animation-delay:14.5s!important;animation-duration:12s!important}
+.book-light-orb{position:fixed!important;z-index:-2!important;pointer-events:none!important;width:5px;height:5px;border-radius:50%;background:#e9d2ff;box-shadow:0 0 9px 3px #c58cff80,0 0 24px 8px #9b65d333;animation:orbFloat 12s ease-in-out infinite alternate}
+.book-light-orb.orb-one{left:16%;top:34%}
+.book-light-orb.orb-two{right:18%;top:68%;animation-delay:-6s}
+@keyframes orbFloat{from{transform:translate3d(0,0,0);opacity:.3}to{transform:translate3d(15px,-22px,0);opacity:.85}}
+/* Conteúdo continua acima dos efeitos decorativos */
+.cover,.cover-content,#sumario,.chapter,footer{position:relative;z-index:2}
+#bookSky{z-index:0!important}
+@media(prefers-reduced-motion:reduce){.book-shooting-star,.book-light-orb{animation:none!important}}
+
 </style>
 
 <style id="book-visual-fix">
@@ -1967,6 +1990,8 @@ body>.progress,body>.cover,body>#sumario,body>.chapter,body>footer,body>.home-po
 <div class="nebula a book-nebula"></div><div class="nebula b book-nebula"></div><div class="nebula c book-nebula"></div>
 <div class="grain book-grain"></div>
 <div class="shooting-star one book-shooting-star"></div><div class="shooting-star two book-shooting-star"></div>
+<div class="shooting-star three book-shooting-star"></div><div class="shooting-star four book-shooting-star"></div>
+<div class="book-light-orb orb-one"></div><div class="book-light-orb orb-two"></div>
 <script>
 (function(){
  try {
