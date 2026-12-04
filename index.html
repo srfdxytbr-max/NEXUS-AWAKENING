@@ -82,10 +82,10 @@ footer .sig{color:#a98bc5;letter-spacing:.3em}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(35deg)}4%{opacity:.9}14%{opacity:0;transform:translate(125vw,70vh) rotate(35deg)}100%{opacity:0;transform:translate(125vw,70vh) rotate(35deg)}}
 @keyframes eq{to{height:11px}}
 @keyframes scrollLine{50%{transform:scaleY(.55);transform-origin:top;opacity:.4}}
-.ripple{position:fixed;z-index:10;pointer-events:none;width:18px;height:18px;border:1px solid rgba(225,195,255,.85);border-radius:50%;transform:translate(-50%,-50%) scale(.15);box-shadow:0 0 18px rgba(190,130,255,.38),inset 0 0 12px rgba(190,130,255,.18);animation:rippleWave 1.15s cubic-bezier(.12,.62,.28,1) forwards}
-.ripple:before,.ripple:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(202,157,255,.45);border-radius:50%;animation:rippleWave 1.15s .08s cubic-bezier(.12,.62,.28,1) forwards}
-.ripple:after{inset:-19px;animation-delay:.16s;border-color:rgba(202,157,255,.22)}
-@keyframes rippleWave{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(7.5)}}
+.ripple{position:fixed;z-index:10;pointer-events:none;width:14px;height:14px;border:1px solid rgba(225,195,255,.7);border-radius:50%;transform:translate(-50%,-50%) scale(.2);box-shadow:0 0 10px rgba(190,130,255,.22),inset 0 0 7px rgba(190,130,255,.1);animation:rippleWave 1.8s cubic-bezier(.16,.68,.3,1) forwards}
+.ripple:before,.ripple:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(202,157,255,.32);border-radius:50%;animation:rippleWave 1.8s .12s cubic-bezier(.16,.68,.3,1) forwards}
+.ripple:after{inset:-13px;animation-delay:.24s;border-color:rgba(202,157,255,.17)}
+@keyframes rippleWave{0%{opacity:.65;transform:scale(.2)}100%{opacity:0;transform:scale(4.2)}}
 @media(max-width:700px){.wrap{width:calc(100% - 38px)}header{height:76px}.brand span{font-size:9px;letter-spacing:.13em}.brand-symbol{width:29px;height:29px}nav{gap:14px}nav a{font-size:8px;letter-spacing:.1em}.nav-enter{padding:10px 11px!important}.hero{min-height:calc(100svh - 130px);padding:45px 0 65px}.emblem-zone{width:205px;height:205px;margin-bottom:8px}h1{font-size:clamp(42px,12vw,68px);letter-spacing:.12em;margin-left:.12em}.subtitle{letter-spacing:.42em;margin-left:.42em}.manifesto{max-width:370px;padding:0 10px;font-size:13px}.portals{gap:9px;flex-direction:column;width:min(100%,310px);margin-top:27px}.portal{width:100%;min-height:58px}.scroll-hint{display:none}footer{font-size:7px;letter-spacing:.1em}.nebula.a{width:85vw;height:75vw}.nebula.b{width:75vw;height:75vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
