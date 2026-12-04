@@ -211,6 +211,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(8,5,15,.48);backdrop-fil
 
 <footer><span>Nexus Awakening · RPG</span><span class="sig">✦ &nbsp; O despertar começa aqui &nbsp; ✦</span></footer>
 </div>
+<div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
 <audio id="musica" preload="none" loop><source src="Dark Acoustic Guitar Instrumental Beat 2018 Betrayed - Ryini Beats (youtube).mp3" type="audio/mpeg"></audio>
 <script>
 (() => {
@@ -230,6 +231,5 @@ header{position:sticky;top:0;z-index:20;background:rgba(8,5,15,.48);backdrop-fil
  btn.addEventListener('click',async()=>{if(audio.paused){audio.volume=.32;try{await audio.play();label.textContent='TRILHA SONORA ATIVADA';btn.setAttribute('aria-pressed','true');control.classList.add('playing');}catch(e){label.textContent='ÁUDIO INDISPONÍVEL';}}else{audio.pause();label.textContent='ATIVAR TRILHA SONORA';btn.setAttribute('aria-pressed','false');control.classList.remove('playing');}});
 })();
 </script>
-<div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
 </body>
 </html>
