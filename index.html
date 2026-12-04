@@ -160,6 +160,18 @@ body.guest-mode footer{min-height:46px}
 .sound.playing button{border-color:#d7aaff;color:#fff}
 @media(max-width:700px){body.guest-mode .hero{min-height:calc(100svh - 122px);padding:18px 0 22px}body.guest-mode .emblem-zone{width:155px;height:155px}body.guest-mode .kicker{margin-bottom:8px;font-size:8px}body.guest-mode .subtitle{margin-top:12px}body.guest-mode .manifesto{font-size:11px;line-height:1.65}body.guest-mode .portals{margin-top:18px;gap:7px}body.guest-mode .portal{min-height:48px;padding:7px 14px}.sound{right:14px;bottom:14px}.sound button{padding:12px 14px;font-size:9px}body.guest-mode .session-countdown{margin-top:15px;padding:13px 12px}body.guest-mode .session-countdown h2{margin-bottom:10px}}
 
+
+/* Saudação principal e desconexão */
+.welcome-greeting{font-family:Cinzel,serif;font-size:clamp(27px,4.6vw,48px);font-weight:400;letter-spacing:.07em;color:#f0e3ff;text-shadow:0 0 30px #b77aff55;margin:0 0 20px;animation:rise .8s both}
+.welcome-greeting[hidden]{display:none}
+.disconnect-button{border:1px solid rgba(210,174,255,.38);padding:11px 16px;border-radius:12px;color:#ead9ff;background:rgba(167,94,229,.12);font:9px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.disconnect-button:hover{background:rgba(167,94,229,.28);border-color:#d8b5ff}
+.sound{display:flex;align-items:center;justify-content:center;gap:10px}
+.sound .music-pause{width:43px;height:43px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9b5bd0,#592a91);border:1px solid #d8b5ff;color:#fff;font-size:16px;letter-spacing:0;box-shadow:0 0 18px #a66be65c, inset 0 1px 4px #ffffff30;transition:transform .2s,box-shadow .2s,opacity .2s}
+.sound .music-pause:hover:not(:disabled){transform:scale(1.08);box-shadow:0 0 27px #b77aff99}
+.sound .music-pause:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.65)}
+@media(max-width:700px){.welcome-greeting{font-size:clamp(24px,7vw,34px);margin-bottom:14px}.disconnect-button{padding:9px 10px;font-size:8px}.sound{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -171,9 +183,9 @@ body.guest-mode footer{min-height:46px}
 <a class="brand" href="index.html" aria-label="Nexus Awakening — início">
 <img class="brand-symbol" src="nexus-symbol.svg" alt="" />
 <span>Nexus Awakening</span></a>
-<nav aria-label="Navegação principal"><a href="livro.html">O Livro</a><a href="ficha.html">Personagem</a><a data-nexus-guest class="nav-enter" href="login.html">Entrar ↗</a><span data-nexus-user hidden style="font-size:10px;color:#ead9ff;letter-spacing:.08em"></span><button data-nexus-logout hidden type="button" style="background:transparent;border:1px solid #d8baff55;border-radius:12px;color:#ead9ff;padding:10px 13px;cursor:pointer">Sair</button></nav>
+<nav aria-label="Navegação principal"><a href="livro.html">O Livro</a><a href="ficha.html">Personagem</a><a data-nexus-guest class="nav-enter" href="login.html">Entrar ↗</a><button data-nexus-logout hidden type="button" class="disconnect-button">Desconectar</button></nav>
 </header>
-<main class="hero">
+<main class="hero"><p id="welcomeGreeting" class="welcome-greeting" hidden></p>
 <p class="kicker">Uma nova era começa</p>
 <div class="emblem-zone" aria-label="Símbolo celestial do Nexus Awakening">
 <div class="emblem-glow"></div><span class="brand-orbit"></span>
@@ -185,7 +197,7 @@ body.guest-mode footer{min-height:46px}
 <a class="portal" href="livro.html"><span class="portal-icon">✧</span><span class="portal-copy"><strong>Adentrar o universo</strong><small>Conheça o livro e descubra a história</small></span></a>
 <a class="portal" href="ficha.html"><span class="portal-icon">◇</span><span class="portal-copy"><strong>Forjar personagem</strong><small>Prepare sua própria jornada</small></span></a>
 </div>
-<section class="session-countdown" aria-label="Contagem regressiva para a próxima sessão"><p>PRÓXIMA SESSÃO</p><h2>O próximo encontro</h2><div class="count-grid"><div><strong id="cd-days">00</strong><small>DIAS</small></div><div><strong id="cd-hours">00</strong><small>HORAS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTOS</small></div><div><strong id="cd-seconds">00</strong><small>SEGUNDOS</small></div></div><span>12 DE DEZEMBRO · 15:30</span></section><div class="sound" id="soundControl"><button id="musicButton" type="button" aria-pressed="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel">ATIVAR TRILHA SONORA</span></button></div>
+<section class="session-countdown" aria-label="Contagem regressiva para a próxima sessão"><p>PRÓXIMA SESSÃO</p><h2>O próximo encontro</h2><div class="count-grid"><div><strong id="cd-days">00</strong><small>DIAS</small></div><div><strong id="cd-hours">00</strong><small>HORAS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTOS</small></div><div><strong id="cd-seconds">00</strong><small>SEGUNDOS</small></div></div><span>12 DE DEZEMBRO · 15:30</span></section><div class="sound" id="soundControl"><button id="musicButton" type="button" aria-pressed="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel">ATIVAR TRILHA SONORA</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Pausar música" title="Pausar música" disabled><span id="musicPauseIcon">Ⅱ</span></button></div>
 <div class="scroll-hint">O universo aguarda</div>
 </main>
 
@@ -250,10 +262,15 @@ body.guest-mode footer{min-height:46px}
  const backTop=document.getElementById('backTop');addEventListener('scroll',()=>backTop.classList.toggle('visible',scrollY>500),{passive:true});backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
  const sessionAt=new Date('2026-12-12T15:30:00-03:00').getTime();function tickSession(){let left=Math.max(0,sessionAt-Date.now());const vals={days:Math.floor(left/86400000),hours:Math.floor(left%86400000/3600000),minutes:Math.floor(left%3600000/60000),seconds:Math.floor(left%60000/1000)};for(const [k,v] of Object.entries(vals)){const el=document.getElementById('cd-'+k);if(el)el.textContent=String(v).padStart(2,'0')}}tickSession();setInterval(tickSession,1000);
- const audio=document.getElementById('musica'),btn=document.getElementById('musicButton'),label=document.getElementById('musicLabel'),control=document.getElementById('soundControl');
- audio.addEventListener('error',()=>{label.textContent='ERRO AO CARREGAR ÁUDIO';btn.setAttribute('aria-pressed','false');control.classList.remove('playing');});
- audio.addEventListener('ended',()=>{label.textContent='ATIVAR TRILHA SONORA';btn.setAttribute('aria-pressed','false');control.classList.remove('playing');});
- btn.addEventListener('click',async()=>{if(audio.paused){audio.volume=.32;label.textContent='CARREGANDO TRILHA…';try{await audio.play();label.textContent='TRILHA SONORA ATIVADA';btn.setAttribute('aria-pressed','true');control.classList.add('playing');}catch(e){label.textContent='TOQUE PARA TENTAR NOVAMENTE';btn.setAttribute('aria-pressed','false');control.classList.remove('playing');}}else{audio.pause();label.textContent='ATIVAR TRILHA SONORA';btn.setAttribute('aria-pressed','false');control.classList.remove('playing');}});
+ const audio=document.getElementById('musica'),btn=document.getElementById('musicButton'),label=document.getElementById('musicLabel'),control=document.getElementById('soundControl'),pauseBtn=document.getElementById('musicPauseButton'),pauseIcon=document.getElementById('musicPauseIcon');
+ function syncMusic(){const active=!audio.paused&&!audio.ended;btn.setAttribute('aria-pressed',String(active));control.classList.toggle('playing',active);pauseBtn.disabled=audio.paused&&!audio.currentTime;pauseIcon.textContent=audio.paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',audio.paused?'Retomar música':'Pausar música');pauseBtn.title=audio.paused?'Retomar música':'Pausar música';}
+ audio.addEventListener('error',()=>{label.textContent='ERRO AO CARREGAR ÁUDIO';syncMusic();});
+ audio.addEventListener('play',()=>{label.textContent='TRILHA SONORA ATIVADA';syncMusic()});
+ audio.addEventListener('pause',()=>{label.textContent=audio.currentTime?'TRILHA PAUSADA':'ATIVAR TRILHA SONORA';syncMusic()});
+ audio.addEventListener('ended',()=>{label.textContent='ATIVAR TRILHA SONORA';syncMusic()});
+ btn.addEventListener('click',async()=>{if(audio.paused){audio.volume=.32;label.textContent='CARREGANDO TRILHA…';try{await audio.play()}catch(e){label.textContent='TOQUE PARA TENTAR NOVAMENTE';syncMusic()}}});
+ pauseBtn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){label.textContent='TOQUE PARA TENTAR NOVAMENTE'}}else{audio.pause()}});
+ syncMusic();
 })();
 </script>
 </body>
