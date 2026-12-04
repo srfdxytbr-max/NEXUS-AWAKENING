@@ -1224,6 +1224,162 @@ footer span{
 .home-portal:hover{background:rgba(85,43,112,.55);border-color:rgba(213,169,239,.7);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(max-width:600px){.home-portal{top:12px;left:12px;padding:9px 12px;font-size:9px}}
 
+
+/* =========================================================
+   NEXUS AWAKENING — REFINAMENTO VISUAL
+   Apenas apresentação: nenhum texto ou conteúdo editorial alterado.
+========================================================= */
+:root{
+ --nexus-violet:#b98add;
+ --nexus-lilac:#e5d4f2;
+ --nexus-ink:#090610;
+ --nexus-panel:rgba(17,10,25,.78);
+ --nexus-line:rgba(194,145,224,.22);
+}
+body{
+ background-color:var(--nexus-ink);
+ color:#eee7f4;
+ letter-spacing:.005em;
+}
+body::before{
+ filter:saturate(.82) brightness(.72);
+}
+body::after{
+ height:48vh;
+ background:linear-gradient(to top,rgba(5,3,9,.98),rgba(5,3,9,.48),transparent);
+}
+.cover{
+ isolation:isolate;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 48%,rgba(104,51,137,.15),transparent 55%);
+}
+.cover::after{
+ content:"";
+ position:absolute;
+ inset:9% 7%;
+ border:1px solid rgba(207,168,232,.10);
+ border-radius:2px;
+ pointer-events:none;
+ mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+.cover-content{max-width:900px;padding:clamp(28px,5vw,60px);animation:coverAppear 1.8s cubic-bezier(.2,.7,.2,1) both}
+.cover-small{font-size:.72rem;letter-spacing:.42em;color:#d0a9e8}
+.cover h1{letter-spacing:clamp(7px,2.5vw,22px);text-shadow:0 0 22px rgba(190,125,225,.42),0 0 70px rgba(112,49,151,.34)}
+.cover h2{letter-spacing:.55em;color:#c18cdd}
+.cover-line{width:min(230px,45vw);height:1px;background:linear-gradient(90deg,transparent,#d8b4ed,transparent);box-shadow:0 0 18px #a75bd055}
+.cover-description{color:#d0c4d8;line-height:2.15;font-size:clamp(.88rem,1.5vw,1.02rem)}
+.scroll-indicator{opacity:.72;transition:opacity .3s}
+.scroll-indicator:hover{opacity:1}
+.scroll-indicator img{filter:drop-shadow(0 0 14px rgba(196,139,230,.75))}
+#sumario{position:relative;padding-top:clamp(100px,13vh,150px)}
+.summary{width:min(1120px,100%)}
+.section-label{letter-spacing:.42em;color:#c091dc}
+.summary h2{color:#f0e5f7;text-shadow:0 0 26px rgba(175,110,211,.2);letter-spacing:.04em}
+.summary-subtitle{max-width:720px;margin:18px auto 42px;color:#c8bdcf;line-height:1.9;text-align:center}
+.chapter-grid{gap:15px}
+.chapter-button{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:104px;padding:23px 25px;
+ border:1px solid rgba(193,143,222,.2);
+ border-radius:15px;
+ background:linear-gradient(135deg,rgba(31,19,43,.88),rgba(12,8,18,.82));
+ box-shadow:0 12px 35px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035);
+ backdrop-filter:blur(12px);
+ transition:transform .35s,border-color .35s,background .35s,box-shadow .35s;
+}
+.chapter-button::before{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+ background:radial-gradient(circle at 0 50%,rgba(171,102,209,.18),transparent 65%);
+ transition:opacity .35s;
+}
+.chapter-button:hover{
+ transform:translateY(-4px);
+ border-color:rgba(211,170,235,.58);
+ background:linear-gradient(135deg,rgba(48,28,64,.94),rgba(17,10,25,.92));
+ box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 25px rgba(150,82,190,.10);
+}
+.chapter-button:hover::before{opacity:1}
+.chapter-number{
+ color:#d2a6e9;
+ font-family:"Cinzel",serif;
+ text-shadow:0 0 16px rgba(192,132,225,.35);
+}
+.chapter-info strong{color:#f0e5f7;letter-spacing:.035em}
+.chapter-info span{color:#bfb1c9;line-height:1.7}
+.chapter{
+ position:relative;
+ width:min(1120px,calc(100% - 44px));
+ margin:0 auto 100px;
+ padding:clamp(42px,7vw,88px) clamp(24px,7vw,86px);
+ border:1px solid rgba(191,145,219,.17);
+ border-radius:20px;
+ background:linear-gradient(145deg,rgba(19,12,28,.91),rgba(9,6,14,.91));
+ box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035);
+ backdrop-filter:blur(14px);
+}
+.chapter::before{
+ content:"";position:absolute;top:0;left:9%;right:9%;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(205,164,231,.55),transparent);
+}
+.chapter-header{text-align:center;margin-bottom:48px}
+.chapter-label{color:#c397dc;letter-spacing:.32em;text-transform:uppercase}
+.chapter h2,.chapter h3,.chapter h4{color:#eadcf2;text-shadow:0 0 20px rgba(171,112,205,.12)}
+.chapter h2{letter-spacing:.04em}
+.chapter-opening{color:#cbbfd3;line-height:2}
+.chapter p,.chapter li{color:#d2c8d9;line-height:1.95}
+.chapter strong{color:#f0e5f7}
+.chapter .quote{
+ border-left:2px solid #a66cc4;
+ background:linear-gradient(90deg,rgba(119,66,149,.13),transparent);
+ border-radius:0 10px 10px 0;
+ padding:20px 24px;
+ color:#e2d2ec;
+}
+.info-card{
+ border:1px solid rgba(190,143,218,.18);
+ border-radius:13px;
+ background:rgba(30,19,41,.58);
+ box-shadow:inset 0 1px rgba(255,255,255,.03);
+}
+.chapter-end{color:#c49cda}
+.back-button{
+ border-radius:999px;
+ border:1px solid rgba(198,151,225,.35);
+ background:rgba(45,27,59,.7);
+ transition:.3s;
+}
+.back-button:hover{transform:translateY(-2px);border-color:#d5b1eb;box-shadow:0 0 22px rgba(168,103,204,.18)}
+.progress{height:3px;background:rgba(255,255,255,.07)}
+.progress-bar{background:linear-gradient(90deg,#71349b,#b77bd8,#ead4f5);box-shadow:0 0 15px rgba(183,123,216,.8)}
+.home-portal{
+ top:20px;left:20px;
+ padding:10px 15px;
+ border-radius:999px;
+ border-color:rgba(197,151,225,.24);
+ background:rgba(12,8,18,.68);
+ color:#e5d4f2;
+ backdrop-filter:blur(16px);
+}
+.home-portal:hover{border-color:rgba(218,183,240,.65);box-shadow:0 8px 28px rgba(0,0,0,.3),0 0 20px rgba(160,94,197,.14)}
+.music-button{
+ border-radius:999px;
+ border-color:rgba(197,151,225,.42);
+ background:rgba(17,10,25,.82);
+ color:#eee3f6;
+ backdrop-filter:blur(16px);
+}
+.music-button:hover{border-color:#d8b5ee;background:rgba(75,39,96,.85);box-shadow:0 0 28px rgba(168,85,247,.3)}
+@media(max-width:700px){
+ .chapter{width:calc(100% - 24px);padding:42px 21px;margin-bottom:55px;border-radius:15px}
+ .chapter-header{margin-bottom:32px}
+ .chapter-button{border-radius:12px;padding:17px}
+ .cover-content{padding:22px 12px}
+ .home-portal{top:12px;left:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chapter-button,.home-portal,.music-button{transition:none}
+}
+
 </style>
 
 </head>
