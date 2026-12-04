@@ -13,7 +13,7 @@
   const greeting=document.getElementById('welcomeGreeting');
   if(greeting){
    greeting.replaceChildren();
-    if(user){greeting.append(document.createTextNode('Olá, '));const name=document.createElement('span');name.className='welcome-name';name.style.setProperty('color','#b45cff','important');name.style.setProperty('font-weight','700');name.style.setProperty('text-shadow','0 0 22px #a45cffcc');name.textContent=user.name;greeting.append(name);}
+    if(user){greeting.append(document.createTextNode('Olá, '));const name=document.createElement('span');name.className='welcome-name';name.style.setProperty('color','#E2C7FF','important');name.style.setProperty('font-weight','700');name.style.setProperty('text-shadow','0 0 18px #d7b5ff99');name.textContent=user.name;greeting.append(name);}
    greeting.hidden=!user;
    greeting.style.display=user?'block':'none';
   }
