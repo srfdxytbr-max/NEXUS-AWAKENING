@@ -7,5 +7,32 @@
  const norm=s=>String(s||'').trim().toLowerCase();
  async function hash(p,s){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(s),iterations:180000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
  window.NexusAuth={current,logout(){localStorage.removeItem(SESSION);location.href='index.html'},async register(name,email,password){name=String(name||'').trim();email=norm(email);password=String(password||'');if(name.length<2)throw Error('Digite um nome com pelo menos 2 caracteres.');if(email.length<3)throw Error('Digite um identificador válido.');if(password.length<6)throw Error('A senha precisa ter pelo menos 6 caracteres.');const a=read();if(a.some(x=>x.email===email))throw Error('Identificador já cadastrado neste navegador.');const salt=crypto.randomUUID(),digest=await hash(password,salt),u={id:crypto.randomUUID(),name,email,salt,digest};a.push(u);localStorage.setItem(KEY,JSON.stringify(a));save({id:u.id,name,email});return u},async login(email,password){email=norm(email);const u=read().find(x=>x.email===email);if(!u||await hash(String(password||''),u.salt)!==u.digest)throw Error('Identificador ou senha incorretos.');save({id:u.id,name:u.name,email});return u}};
- document.addEventListener('DOMContentLoaded',()=>{const u=current();document.body.classList.toggle('guest-mode',!u);const greeting=document.getElementById('welcomeGreeting');if(greeting){if(u){greeting.textContent='Olá, '+u.name;greeting.hidden=false;}else{greeting.hidden=true;}}document.querySelectorAll('[data-nexus-user]').forEach(x=>{if(u){x.textContent='Olá, '+u.name;x.hidden=false}});document.querySelectorAll('[data-nexus-guest]').forEach(x=>x.hidden=!!u);document.querySelectorAll('[data-nexus-logout]').forEach(x=>x.addEventListener('click',()=>NexusAuth.logout()));if(document.body.hasAttribute('data-nexus-protected')&&!u)location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()))});
+ function initNexusUI(){
+  const user=current();
+  document.body.classList.toggle('guest-mode',!user);
+  const greeting=document.getElementById('welcomeGreeting');
+  if(greeting){
+   greeting.textContent=user?'Olá, '+user.name:'';
+   greeting.hidden=!user;
+   greeting.style.display=user?'block':'none';
+  }
+  document.querySelectorAll('[data-nexus-guest]').forEach(el=>{el.hidden=!!user;el.style.display=user?'none':''});
+  document.querySelectorAll('[data-nexus-logout]').forEach(el=>{
+   el.hidden=!user;
+   el.style.display=user?'inline-flex':'none';
+   if(!el.dataset.logoutBound){el.dataset.logoutBound='1';el.addEventListener('click',()=>NexusAuth.logout())}
+  });
+  document.querySelectorAll('[data-nexus-user]').forEach(el=>{
+   el.textContent=user?'Olá, '+user.name:'';
+   el.hidden=!user;
+   el.style.display=user?'inline-flex':'none';
+  });
+  if(document.body.hasAttribute('data-nexus-protected')&&!user){
+   const target=location.pathname.split('/').pop()||'index.html';
+   if(!location.pathname.endsWith('/login.html')) location.replace('login.html?next='+encodeURIComponent(target));
+  }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initNexusUI,{once:true});
+ else initNexusUI();
+
 })();
