@@ -1690,6 +1690,67 @@ footer span{color:#d2b0e8}
  .chapter-button,.home-portal,.music-button{transition:none!important}
 }
 
+
+/* Identidade da capa alinhada ao menu principal */
+.book-emblem-zone{
+ position:relative;
+ width:clamp(138px,19vw,220px);
+ height:clamp(138px,19vw,220px);
+ margin:0 auto 18px;
+ display:grid;
+ place-items:center;
+ isolation:isolate;
+}
+.book-emblem-zone::before,.book-emblem-zone::after{
+ content:"";
+ position:absolute;
+ inset:4%;
+ border:1px solid rgba(220,190,255,.2);
+ border-radius:50%;
+ pointer-events:none;
+ animation:bookEmblemOrbit 30s linear infinite;
+}
+.book-emblem-zone::after{
+ inset:-8%;
+ border-style:dashed;
+ border-color:rgba(220,190,255,.12);
+ animation-duration:48s;
+ animation-direction:reverse;
+}
+@keyframes bookEmblemOrbit{to{transform:rotate(360deg)}}
+.book-emblem-glow{
+ position:absolute;
+ inset:19%;
+ z-index:-1;
+ border-radius:50%;
+ background:#b36af0;
+ filter:blur(42px);
+ opacity:.3;
+ animation:bookEmblemPulse 5s ease-in-out infinite;
+}
+@keyframes bookEmblemPulse{50%{opacity:.48;transform:scale(1.13)}}
+.book-emblem{
+ width:84%;
+ height:84%;
+ object-fit:contain;
+ display:block;
+ filter:drop-shadow(0 0 18px #bb83f0a6) drop-shadow(0 0 48px #9b4cd45c);
+ animation:bookEmblemFloat 7s ease-in-out infinite;
+}
+@keyframes bookEmblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cover h1{
+ font-family:"Cinzel",Georgia,serif!important;
+ font-size:clamp(43px,8vw,94px)!important;
+ font-weight:400!important;
+ letter-spacing:.19em!important;
+ line-height:1!important;
+ margin:8px 0 0 .19em!important;
+ color:#f8f2ff!important;
+ text-shadow:0 0 40px #b879ff40!important;
+}
+@media(max-width:700px){.book-emblem-zone{width:158px;height:158px;margin-bottom:13px}.cover h1{font-size:clamp(42px,12vw,68px)!important;letter-spacing:.12em!important;margin-left:.12em!important}}
+@media(prefers-reduced-motion:reduce){.book-emblem-zone::before,.book-emblem-zone::after,.book-emblem,.book-emblem-glow{animation:none!important}}
+
 </style>
 
 <style id="book-visual-fix">
@@ -1779,6 +1840,11 @@ body>.progress,body>.cover,body>#sumario,body>.chapter,body>footer,body>.home-po
 
         <div class="cover-small">
             Livro Oficial
+        </div>
+
+        <div class="book-emblem-zone" aria-label="Símbolo oficial do Nexus Awakening">
+            <span class="book-emblem-glow"></span>
+            <img class="book-emblem" src="nexus-symbol.svg" alt="Símbolo oficial do Nexus Awakening">
         </div>
 
         <h1>
