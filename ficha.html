@@ -1338,6 +1338,14 @@ input[type=number]::-webkit-outer-spin-button{
 
 
 <body data-nexus-protected>
+<script>
+(function(){
+ try {
+  var account=JSON.parse(localStorage.getItem('nexusAwakening.session.v1')||'null');
+  if(!account || !account.id){location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()));}
+ } catch(e) {location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()));}
+})();
+</script>
 
 
 <!-- =====================================================
