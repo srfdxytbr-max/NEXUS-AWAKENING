@@ -180,6 +180,7 @@ body.guest-mode footer{min-height:46px}
 @keyframes numberDrop{0%{transform:translateY(-19px);opacity:0;filter:blur(2px)}65%{transform:translateY(2px);opacity:1;filter:blur(0)}100%{transform:translateY(0);opacity:1}}
 }
 
+.clock-audio-player{display:flex;justify-content:center;margin:14px auto 0;width:200px;height:200px;overflow:hidden;border:1px solid rgba(216,181,255,.28);border-radius:14px;background:#160d24;box-shadow:0 8px 26px #0005}.clock-audio-player iframe{display:block;width:200px;height:200px;border:0}
 </style>
 </head>
 <body>
@@ -205,7 +206,7 @@ body.guest-mode footer{min-height:46px}
 <a class="portal" href="livro.html"><span class="portal-icon">✧</span><span class="portal-copy"><strong>Adentrar o universo</strong><small>Conheça o livro e descubra a história</small></span></a>
 <a class="portal" href="ficha.html"><span class="portal-icon">◇</span><span class="portal-copy"><strong>Forjar personagem</strong><small>Prepare sua própria jornada</small></span></a>
 </div>
-<section class="session-countdown" aria-label="Contagem regressiva para a próxima sessão"><p>PRÓXIMA SESSÃO</p><h2>O próximo encontro</h2><div class="count-grid"><div><strong id="cd-days">00</strong><small>DIAS</small></div><div><strong id="cd-hours">00</strong><small>HORAS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTOS</small></div><div><strong id="cd-seconds">00</strong><small>SEGUNDOS</small></div></div><span>12 DE DEZEMBRO · 15:30</span></section><audio id="clockTickAudio" src="https://sfxmint.com/dl/cuckoo-clock-08.mp3" preload="auto" autoplay loop playsinline></audio><div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música" title="Reproduzir música"><span id="musicPauseIcon">▶</span></button></div>
+<section class="session-countdown" aria-label="Contagem regressiva para a próxima sessão"><p>PRÓXIMA SESSÃO</p><h2>O próximo encontro</h2><div class="count-grid"><div><strong id="cd-days">00</strong><small>DIAS</small></div><div><strong id="cd-hours">00</strong><small>HORAS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTOS</small></div><div><strong id="cd-seconds">00</strong><small>SEGUNDOS</small></div></div><span>12 DE DEZEMBRO · 15:30</span></section><div class="clock-audio-player" aria-label="Som do relógio"><iframe width="200" height="200" src="https://www.youtube-nocookie.com/embed/XT0FLZymGE8?autoplay=1&loop=1&playlist=XT0FLZymGE8&controls=1&playsinline=1" title="Som de relógio — YouTube" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música" title="Reproduzir música"><span id="musicPauseIcon">▶</span></button></div>
 <div class="scroll-hint">O universo aguarda</div>
 </main>
 
@@ -270,17 +271,8 @@ body.guest-mode footer{min-height:46px}
  const backTop=document.getElementById('backTop');addEventListener('scroll',()=>backTop.classList.toggle('visible',scrollY>500),{passive:true});backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
  const sessionAt=new Date('2026-12-12T15:30:00-03:00').getTime();
- const clockAudio=document.getElementById('clockTickAudio');
- clockAudio.volume=.24;
- let clockAudioUnlocked=false;
- async function startClockAudio(){if(Date.now()>=sessionAt){clockAudio.pause();return;}try{await clockAudio.play();clockAudioUnlocked=true;}catch(e){/* Navegadores móveis podem bloquear autoplay até a primeira interação. */}}
- startClockAudio();
- const unlockClockAudio=()=>{if(!clockAudioUnlocked)startClockAudio();};
- window.addEventListener('pointerdown',unlockClockAudio,{passive:true});
- window.addEventListener('keydown',unlockClockAudio);
- clockAudio.addEventListener('error',()=>console.warn('Não foi possível carregar o som do relógio.'));
  
- function tickSession(){let left=Math.max(0,sessionAt-Date.now());const vals={days:Math.floor(left/86400000),hours:Math.floor(left%86400000/3600000),minutes:Math.floor(left%3600000/60000),seconds:Math.floor(left%60000/1000)};for(const [k,v] of Object.entries(vals)){const el=document.getElementById('cd-'+k);if(el){const next=String(v).padStart(2,'0');if(el.textContent!==next){el.textContent=next;el.classList.remove('number-arrive');void el.offsetWidth;el.classList.add('number-arrive');}}}if(left<=0)clockAudio.pause();}
+ function tickSession(){let left=Math.max(0,sessionAt-Date.now());const vals={days:Math.floor(left/86400000),hours:Math.floor(left%86400000/3600000),minutes:Math.floor(left%3600000/60000),seconds:Math.floor(left%60000/1000)};for(const [k,v] of Object.entries(vals)){const el=document.getElementById('cd-'+k);if(el){const next=String(v).padStart(2,'0');if(el.textContent!==next){el.textContent=next;el.classList.remove('number-arrive');void el.offsetWidth;el.classList.add('number-arrive');}}}}
  tickSession();setInterval(tickSession,1000);
  const audio=document.getElementById('musica'),btn=document.getElementById('musicButton'),label=document.getElementById('musicLabel'),control=document.getElementById('soundControl'),pauseBtn=document.getElementById('musicPauseButton'),pauseIcon=document.getElementById('musicPauseIcon');
  function syncMusic(){const active=!audio.paused&&!audio.ended;control.classList.toggle('playing',active);pauseIcon.textContent=active?'Ⅱ':'▶';pauseBtn.disabled=false;pauseBtn.setAttribute('aria-label',active?'Pausar música':'Reproduzir música');pauseBtn.title=active?'Pausar música':'Reproduzir música';}
