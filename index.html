@@ -164,7 +164,7 @@ body.guest-mode footer{min-height:46px}
 /* Saudação principal e desconexão */
 .welcome-greeting{font-family:Cinzel,serif;font-size:clamp(27px,4.6vw,48px);font-weight:400;letter-spacing:.07em;color:#f0e3ff;text-shadow:0 0 30px #b77aff55;margin:0 0 20px;animation:rise .8s both}
 .welcome-greeting[hidden]{display:none}
-.welcome-name{color:#c69aff;text-shadow:0 0 18px #a45cff88;font-weight:600}
+.welcome-name{color:#b45cff!important;text-shadow:0 0 22px #a45cffcc;font-weight:700}
 .disconnect-button{border:1px solid rgba(210,174,255,.38);padding:11px 16px;border-radius:12px;color:#ead9ff;background:rgba(167,94,229,.12);font:9px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
 .disconnect-button:hover{background:rgba(167,94,229,.28);border-color:#d8b5ff}
 .sound{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -256,7 +256,7 @@ body.guest-mode footer{min-height:46px}
 </div>
 <div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
 <audio id="musica" preload="none" loop><source src="Dark Acoustic Guitar Instrumental Beat 2018 Betrayed - Ryini Beats (youtube).mp3" type="audio/mpeg"></audio>
-<script src="auth.js"></script>
+<script src="auth.js?v=20261204-name-color"></script>
 <script>
 (() => {
  const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,dpr,stars=[];
