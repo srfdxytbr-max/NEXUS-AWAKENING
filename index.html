@@ -71,7 +71,7 @@ h1{font-family:Cinzel,Georgia,serif;font-size:clamp(43px,8vw,94px);font-weight:4
 .scroll-hint:after{content:"";height:27px;width:1px;background:linear-gradient(#b98be8,transparent);animation:scrollLine 2s infinite}
 footer{min-height:54px;border-top:1px solid rgba(225,202,255,.09);display:flex;align-items:center;justify-content:space-between;color:#746780;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
 footer .sig{color:#a98bc5;letter-spacing:.3em}
-.shooting-star{position:fixed;z-index:-1;width:150px;height:1px;background:linear-gradient(90deg,rgba(230,204,255,0),rgba(230,204,255,.18) 58%,#f4eaff 100%);filter:drop-shadow(0 0 5px #d7aaff);transform:rotate(-35deg);transform-origin:right center;opacity:0;animation:shoot 8s linear infinite;pointer-events:none}
+.shooting-star{position:fixed;z-index:-1;width:150px;height:1px;background:linear-gradient(90deg,rgba(230,204,255,0),rgba(230,204,255,.18) 58%,#f4eaff 100%);filter:drop-shadow(0 0 5px #d7aaff);transform:rotate(35deg);transform-origin:right center;opacity:0;animation:shoot 8s linear infinite;pointer-events:none}
 .shooting-star.one{top:18%;left:-15%;animation-delay:2s}.shooting-star.two{top:57%;left:-20%;animation-delay:6.5s;animation-duration:11s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
@@ -79,7 +79,7 @@ footer .sig{color:#a98bc5;letter-spacing:.3em}
 @keyframes orbitDot{to{transform:rotate(360deg) translateX(clamp(100px,13vw,145px)) rotate(-360deg)}}
 @keyframes pulse{0%,100%{opacity:.15;transform:scale(.9)}50%{opacity:.32;transform:scale(1.12)}}
 @keyframes nebulaDrift{to{transform:translate(7vw,-5vh) scale(1.15)}}
-@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}4%{opacity:.9}14%{opacity:0;transform:translate(125vw,70vh) rotate(-35deg)}100%{opacity:0;transform:translate(125vw,70vh) rotate(-35deg)}}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(35deg)}4%{opacity:.9}14%{opacity:0;transform:translate(125vw,70vh) rotate(-35deg)}100%{opacity:0;transform:translate(125vw,70vh) rotate(-35deg)}}
 @keyframes eq{to{height:11px}}
 @keyframes scrollLine{50%{transform:scaleY(.55);transform-origin:top;opacity:.4}}
 .ripple{position:fixed;z-index:10;pointer-events:none;width:18px;height:18px;border:1px solid rgba(225,195,255,.85);border-radius:50%;transform:translate(-50%,-50%) scale(.15);box-shadow:0 0 18px rgba(190,130,255,.38),inset 0 0 12px rgba(190,130,255,.18);animation:rippleWave 1.15s cubic-bezier(.12,.62,.28,1) forwards}
@@ -97,7 +97,7 @@ footer .sig{color:#a98bc5;letter-spacing:.3em}
 <div class="wrap">
 <header>
 <a class="brand" href="index.html" aria-label="Nexus Awakening — início">
-<svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mini" x2="1" y2="1"><stop stop-color="#ead8ff"/><stop offset="1" stop-color="#9852dc"/></linearGradient></defs><path d="M61 9a39 39 0 1 0 30 63A34 34 0 0 1 61 9Z" fill="url(#mini)"/><path d="M53 7 57 22 72 26 57 30 53 45 49 30 34 26 49 22Z" fill="#ead8ff"/></svg>
+<img class="brand-symbol" src="nexus-symbol.svg" alt="" />
 <span>Nexus Awakening</span></a>
 <nav aria-label="Navegação principal"><a href="livro.html">O Livro</a><a href="ficha.html">Personagem</a><a class="nav-enter" href="livro.html">Explorar ↗</a></nav>
 </header>
@@ -105,18 +105,7 @@ footer .sig{color:#a98bc5;letter-spacing:.3em}
 <p class="kicker">Uma nova era começa</p>
 <div class="emblem-zone" aria-label="Símbolo celestial do Nexus Awakening">
 <div class="emblem-glow"></div><span class="brand-orbit"></span>
-<svg class="emblem" viewBox="0 0 300 300" role="img" aria-label="Símbolo oficial do Nexus Awakening: lua crescente, estrelas e traço orbital">
-<defs><linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ead2ff"/><stop offset=".55" stop-color="#c28af0"/><stop offset="1" stop-color="#9146d0"/></linearGradient></defs>
-<path d="M210 70 C166 42 111 58 82 105 C44 166 67 241 132 266 C179 284 235 267 263 224 C245 246 211 256 183 247 C122 229 93 165 116 108 C134 65 176 47 210 70Z" fill="url(#moon)"/>
-<path d="M31 218 C70 253 112 276 164 270 C206 265 243 239 267 202" fill="none" stroke="url(#moon)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M170 20 L181 59 L220 70 L181 81 L170 120 L159 81 L120 70 L159 59Z" fill="url(#moon)"/>
-<path d="M80 144 L88 170 L114 178 L88 186 L80 212 L72 186 L46 178 L72 170Z" fill="url(#moon)"/>
-<path d="M222 118 L228 139 L249 145 L228 151 L222 172 L216 151 L195 145 L216 139Z" fill="url(#moon)"/>
-<path d="M129 35 L134 51 L150 56 L134 61 L129 77 L124 61 L108 56 L124 51Z" fill="#ead8ff"/>
-<circle cx="224" cy="217" r="20" fill="#a95fe0"/>
-<path d="M40 213 C19 231 21 262 47 279 C74 297 106 283 129 265" fill="none" stroke="#d9b8ff" stroke-width="2.7" stroke-linecap="round"/>
-<path d="M103 87 C133 71 160 67 184 70" fill="none" stroke="#e9d6ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/>
-</svg></div>
+<img class="emblem" src="nexus-symbol.svg" alt="Símbolo oficial do Nexus Awakening" /></div>
 <h1>NEXUS</h1><p class="subtitle">A W A K E N I N G</p>
 <div class="divider"><i></i><b>✧</b><i></i></div>
 <p class="manifesto">Há mundos que permanecem ocultos. Histórias que aguardam seu começo.<br><em>O próximo despertar pode mudar tudo.</em></p>
