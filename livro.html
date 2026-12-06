@@ -1908,6 +1908,25 @@ body::after{content:none!important}
 }
 
 
+
+/* Correção definitiva das estrelas cadentes: animação própria e independente do menu */
+@keyframes bookMeteorFlight{
+  0%{left:-24%;opacity:0}
+  7%{opacity:.95}
+  78%{opacity:.9}
+  100%{left:124%;opacity:0}
+}
+.book-shooting-star{
+  animation-name:bookMeteorFlight!important;
+  animation-duration:9s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+}
+.book-shooting-star.one{animation-delay:1.5s!important;animation-duration:8.5s!important}
+.book-shooting-star.two{animation-delay:5s!important;animation-duration:10.5s!important}
+.book-shooting-star.three{animation-delay:8.5s!important;animation-duration:9.5s!important}
+.book-shooting-star.four{animation-delay:12s!important;animation-duration:11.5s!important}
+
 /* Efeitos atmosféricos do menu reproduzidos no Livro */
 .book-shooting-star{
  position:fixed!important;z-index:1!important;pointer-events:none!important;
