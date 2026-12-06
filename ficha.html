@@ -1578,6 +1578,34 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
  .tabela-armas{min-width:640px!important}
 }
 @media(max-width:390px){.secao .grid,#identidade .grid,#atributos .grid,#status .status-grid,#efeitos .efeitos-grid,#habilidades .habilidades,#inventario .grid,#caracteristicas .caracteristicas{grid-template-columns:1fr!important}}
+
+/* Navegação por categorias: uma área da ficha por vez */
+.categoria-intro{grid-column:1/-1!important;margin:-5px 0 0!important;padding:3px 2px 8px!important}
+.categoria-eyebrow{display:block;font:600 .61rem Manrope,sans-serif;letter-spacing:.25em;color:#a987bd;margin-bottom:8px}
+.categoria-intro h2{margin:0!important;color:#eadcf3;font:500 clamp(1.2rem,2.4vw,1.65rem) Cinzel,serif!important;letter-spacing:.08em}
+.categoria-intro p{margin:8px 0 0;color:#a99bb3;font:400 .78rem Manrope,sans-serif;letter-spacing:.025em}
+.ficha-navigation{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}
+.ficha-navigation .ficha-tab{appearance:none;cursor:pointer;white-space:nowrap;padding:10px 17px!important;border:1px solid rgba(192,157,218,.19)!important;border-radius:999px!important;background:rgba(24,16,32,.72)!important;color:#bdb0c9!important;font:600 .7rem Manrope,sans-serif!important;letter-spacing:.045em;transition:background .22s,border-color .22s,color .22s,transform .22s,box-shadow .22s}
+.ficha-navigation .ficha-tab:hover{transform:translateY(-1px);border-color:rgba(199,151,230,.48)!important;color:#f0e4fa!important}
+.ficha-navigation .ficha-tab.active{color:#fff!important;border-color:rgba(199,151,230,.58)!important;background:linear-gradient(135deg,rgba(112,68,139,.55),rgba(55,34,69,.68))!important;box-shadow:0 0 22px rgba(153,94,192,.16),inset 0 1px rgba(255,255,255,.08)!important}
+.secao[data-category]{display:none!important;grid-column:1/-1!important;width:100%!important}
+.secao[data-category].categoria-visivel{display:block!important;animation:categoriaEntrada .32s ease both}
+@keyframes categoriaEntrada{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+/* Retrato como painel de capa, com fade escuro na base */
+#identidade .foto-area{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:13px!important;margin:0 0 25px!important}
+#identidade .foto{position:relative!important;isolation:isolate;width:min(100%,390px)!important;height:350px!important;flex:0 0 auto!important;overflow:hidden!important;border:1px solid rgba(198,151,224,.42)!important;border-radius:13px!important;background:linear-gradient(145deg,#21152b,#0b0810)!important;box-shadow:0 18px 48px rgba(0,0,0,.35),0 0 28px rgba(137,82,169,.12)!important}
+#identidade .foto:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,4,11,0) 42%,rgba(7,4,11,.22) 62%,rgba(7,4,11,.94) 100%)}
+#identidade .foto img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important;z-index:0}
+#identidade .foto-vazio{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;width:100%;padding:25px!important;z-index:2;color:#d8c6e5!important;text-align:left!important;font:500 .78rem Manrope,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,transparent 35%,rgba(8,5,13,.92) 100%)}
+#identidade .foto-vazio br{display:none}
+#identidade #fotoInput{width:min(100%,390px)!important;font: .72rem Manrope,sans-serif!important}
+@media(max-width:640px){
+ .ficha-navigation{position:relative!important;top:auto!important;justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding:10px!important}
+ .ficha-navigation .ficha-tab{padding:9px 14px!important}
+ .categoria-intro{margin:0 0 3px!important}
+ #identidade .foto{width:100%!important;max-width:none!important;height:330px!important}
+}
+
 </style></head>
 
 
@@ -1653,19 +1681,25 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
     <p>FICHA DO PERSONAGEM</p>
     <div class="ficha-subtitle">Uma jornada. Uma história. Um legado.</div>
 </div>
-<nav class="ficha-navigation" aria-label="Navegação da ficha">
-  <a href="#identidade">Identidade</a><a href="#nexo">Nexo</a><a href="#progressao">Progressão</a>
-  <a href="#renomes">Renomes</a><a href="#atributos">Atributos</a><a href="#status">Status</a>
-  <a href="#efeitos">Efeitos</a><a href="#armas">Armas</a><a href="#diario">Diário</a>
-  <a href="#habilidades">Habilidades</a><a href="#inventario">Inventário</a><a href="#caracteristicas">Características</a>
+<nav class="ficha-navigation" aria-label="Categorias da ficha" role="tablist">
+  <button type="button" class="ficha-tab active" data-category="perfil" role="tab" aria-selected="true">Perfil</button>
+  <button type="button" class="ficha-tab" data-category="desenvolvimento" role="tab" aria-selected="false">Desenvolvimento</button>
+  <button type="button" class="ficha-tab" data-category="condicao" role="tab" aria-selected="false">Condição</button>
+  <button type="button" class="ficha-tab" data-category="combate" role="tab" aria-selected="false">Combate</button>
+  <button type="button" class="ficha-tab" data-category="registros" role="tab" aria-selected="false">Registros</button>
 </nav>
+<div class="categoria-intro" aria-live="polite">
+  <span class="categoria-eyebrow">CATEGORIA SELECIONADA</span>
+  <h2 id="categoriaTitulo">Perfil do personagem</h2>
+  <p id="categoriaDescricao">Identidade, aparência e conexão com o NEXO.</p>
+</div>
 
 
 <!-- =====================================================
      IDENTIDADE
 ===================================================== -->
 
-<section class="secao" id="identidade" data-ficha-section="true">
+<section class="secao" id="identidade" data-ficha-section="true" data-category="perfil">
 
     <h2>IDENTIDADE</h2>
 
@@ -1755,7 +1789,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      NEXO
 ===================================================== -->
 
-<section class="secao nexo" id="nexo" data-ficha-section="true">
+<section class="secao nexo" id="nexo" data-ficha-section="true" data-category="perfil">
 
     <div class="nexo-titulo">
         NEXO 
@@ -1907,7 +1941,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      PROGRESSÃO
 ===================================================== -->
 
-<section class="secao" id="progressao" data-ficha-section="true">
+<section class="secao" id="progressao" data-ficha-section="true" data-category="desenvolvimento">
 
     <h2>PROGRESSÃO</h2>
 
@@ -1997,7 +2031,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      RENOMES
 ===================================================== -->
 
-<section class="secao" id="renomes" data-ficha-section="true">
+<section class="secao" id="renomes" data-ficha-section="true" data-category="desenvolvimento">
 
     <h2>RENOMES</h2>
 
@@ -2038,7 +2072,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      ATRIBUTOS
 ===================================================== -->
 
-<section class="secao" id="atributos" data-ficha-section="true">
+<section class="secao" id="atributos" data-ficha-section="true" data-category="desenvolvimento">
 
     <h2>ATRIBUTOS</h2>
 
@@ -2158,7 +2192,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      STATUS
 ===================================================== -->
 
-<section class="secao" id="status" data-ficha-section="true">
+<section class="secao" id="status" data-ficha-section="true" data-category="condicao">
 
     <h2>STATUS</h2>
 
@@ -2479,7 +2513,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      STATUS NEGATIVOS / POSITIVOS
 ===================================================== -->
 
-<section class="secao" id="efeitos" data-ficha-section="true">
+<section class="secao" id="efeitos" data-ficha-section="true" data-category="condicao">
 
     <h2>STATUS POSITIVOS E NEGATIVOS</h2>
 
@@ -2711,7 +2745,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      ATAQUES E ARMAS
 ===================================================== -->
 
-<section class="secao" id="armas" data-ficha-section="true">
+<section class="secao" id="armas" data-ficha-section="true" data-category="combate">
 
     <h2>
         ATAQUES E ARMAS
@@ -2793,7 +2827,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      DIÁRIO
 ===================================================== -->
 
-<section class="secao diario" id="diario" data-ficha-section="true">
+<section class="secao diario" id="diario" data-ficha-section="true" data-category="registros">
 
     <h2>DIÁRIO DE ANOTAÇÕES</h2>
 
@@ -2818,7 +2852,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      HABILIDADES
 ===================================================== -->
 
-<section class="secao" id="habilidades" data-ficha-section="true">
+<section class="secao" id="habilidades" data-ficha-section="true" data-category="combate">
 
     <h2>HABILIDADES</h2>
 
@@ -2999,7 +3033,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      INVENTÁRIO
 ===================================================== -->
 
-<section class="secao" id="inventario" data-ficha-section="true">
+<section class="secao" id="inventario" data-ficha-section="true" data-category="registros">
 
     <h2>INVENTÁRIO</h2>
 
@@ -3090,7 +3124,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
      CARACTERÍSTICAS
 ===================================================== -->
 
-<section class="secao" id="caracteristicas" data-ficha-section="true">
+<section class="secao" id="caracteristicas" data-ficha-section="true" data-category="registros">
 
     <h2>CARACTERÍSTICAS</h2>
 
@@ -4614,18 +4648,50 @@ function nexusScheduleSave(){if(!nexusReadyToSave)return;nexusStatus('Salvando�
 document.addEventListener('DOMContentLoaded',async()=>{const status=document.createElement('div');status.id='nexusSaveStatus';status.setAttribute('aria-live','polite');status.style.cssText='position:fixed;right:20px;bottom:20px;z-index:1200;padding:10px 15px;border:1px solid rgba(201,163,238,.38);border-radius:12px;background:rgba(22,13,34,.94);color:#e8d8fa;font:11px Manrope;backdrop-filter:blur(14px);box-shadow:0 8px 28px #0006;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none';const statusStyle=document.createElement('style');statusStyle.textContent='#nexusSaveStatus.visible{opacity:1!important;visibility:visible!important;transform:translateY(0)!important}';document.head.append(statusStyle);document.body.append(status);try{const saved=await NexusAuth.loadSheet();if(saved)restaurarFicha(saved);nexusReadyToSave=true;}catch(e){console.error('Nexus cloud load:',e);status.textContent='Não foi possível carregar. Entre novamente.';return}document.addEventListener('input',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('change',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('click',e=>{if(e.target.closest('.controle-efeito button,.botao-remover,.botao-nova,[onclick*="alterarEfeito"],[onclick*="novaArma"]'))nexusScheduleSave()});});
 </script><script>(()=>{const a=document.getElementById("musica"),c=document.getElementById("soundControl"),l=document.getElementById("musicLabel"),b=document.getElementById("musicButton"),p=document.getElementById("musicPauseButton"),i=document.getElementById("musicPauseIcon");function sync(){const on=!a.paused&&!a.ended;c.classList.toggle("playing",on);i.textContent=on?"Ⅱ":"";p.setAttribute("aria-label",on?"Pausar música":"Reproduzir música");p.title=on?"Pausar música":"Reproduzir música"}b.addEventListener("click",()=>{l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))});p.addEventListener("click",async()=>{if(a.paused){a.volume=.45;i.textContent="…";try{await a.play()}catch(e){l.textContent="Não foi possível reproduzir";l.hidden=false;b.setAttribute("aria-expanded","true")}}else a.pause();sync()});a.addEventListener("play",sync);a.addEventListener("pause",sync);a.addEventListener("ended",sync);a.addEventListener("error",()=>{l.textContent="Áudio indisponível";l.hidden=false;b.setAttribute("aria-expanded","true")});sync()})();(()=>{const c=document.getElementById("fichaSky");if(!c)return;const x=c.getContext("2d");let w=0,h=0,d=1,stars=[];function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);const n=Math.min(220,Math.max(85,Math.floor(w*h/4800)));stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.55,s:.0015+Math.random()*.006,p:Math.random()*Math.PI*2}))}function draw(t){x.clearRect(0,0,w,h);for(const q of stars){const tw=.55+.45*Math.sin(t*q.s+q.p);x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle="rgba(239,220,255,"+(q.a*tw)+")";x.shadowBlur=q.r>1?9:4;x.shadowColor="#c99aff";x.fill()}x.shadowBlur=0;requestAnimationFrame(draw)}resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);document.addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,textarea,select,label"))return;const r=document.createElement("span");r.className="ficha-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",()=>r.remove(),{once:true})},{passive:true})})();</script><script id="nexus-ficha-navigation">
 document.addEventListener('DOMContentLoaded',()=>{
- const links=[...document.querySelectorAll('.ficha-navigation a')];
- const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});
-  },{rootMargin:'-22% 0px -65% 0px',threshold:0});
-  targets.forEach(target=>observer.observe(target));
+ const tabs=[...document.querySelectorAll('.ficha-tab')];
+ const sections=[...document.querySelectorAll('.secao[data-category]')];
+ const title=document.getElementById('categoriaTitulo');
+ const description=document.getElementById('categoriaDescricao');
+ const content={
+  perfil:['Perfil do personagem','Identidade, aparência e conexão com o NEXO.'],
+  desenvolvimento:['Desenvolvimento','Progressão, renomes e distribuição de atributos.'],
+  condicao:['Condição','Acompanhe os status, limites e efeitos ativos.'],
+  combate:['Combate','Armas, ataques e habilidades do personagem.'],
+  registros:['Registros','Diário, inventário e características pessoais.']
+ };
+ function activate(category){
+  sections.forEach(section=>{
+   const visible=section.dataset.category===category;
+   section.classList.toggle('categoria-visivel',visible);
+   section.setAttribute('aria-hidden',String(!visible));
+  });
+  tabs.forEach(tab=>{
+   const active=tab.dataset.category===category;
+   tab.classList.toggle('active',active);
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+  });
+  if(content[category]){
+   title.textContent=content[category][0];
+   description.textContent=content[category][1];
+  }
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  }
- links.forEach(link=>link.addEventListener('click',event=>{
-  const target=document.querySelector(link.getAttribute('href'));
-  if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',link.getAttribute('href'));}
- }));
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activate(tab.dataset.category));
+  tab.addEventListener('keydown',event=>{
+   if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+   if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+   if(event.key==='Home')next=0;
+   if(event.key==='End')next=tabs.length-1;
+   tabs[next].focus();
+   activate(tabs[next].dataset.category);
+  });
+ });
+ activate('perfil');
 });
 </script></body>
 
