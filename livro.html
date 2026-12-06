@@ -2001,6 +2001,33 @@ body>.progress,body>.cover,body>#sumario,body>.chapter,body>footer,body>.home-po
 @media(max-width:700px){.sound{left:14px!important;bottom:14px!important;gap:7px}.sound .music-pause{width:40px!important;height:40px!important;flex-basis:40px!important}.sound .music-indicator{height:40px!important}.chapter{width:calc(100% - 22px)!important}}
 @media(prefers-reduced-motion:reduce){body::before,#bookSky{animation:none!important}.book-ripple{animation-duration:.01ms}}
 </style>
+
+<style id="nexus-desktop-refinement">
+/* Refinamento exclusivo para computadores: proporções mais compactas sem alterar o conteúdo */
+@media (min-width: 900px){
+  .cover{padding-left:28px!important;padding-right:28px!important}
+  .cover-content{width:min(760px,100%)!important;max-width:760px!important;padding:34px 36px!important}
+  .cover .book-emblem-zone{width:220px!important;height:220px!important;margin-bottom:4px!important}
+  .cover h1{font-size:clamp(3.2rem,5.2vw,5.1rem)!important;letter-spacing:.16em!important}
+  .cover h2{font-size:.95rem!important;letter-spacing:6px!important}
+  .cover-description{max-width:570px!important;font-size:.92rem!important;line-height:1.8!important}
+  #sumario{padding:78px 24px 76px!important}
+  .summary{width:min(920px,100%)!important}
+  .summary h2{font-size:clamp(1.8rem,2.7vw,2.35rem)!important}
+  .chapter{width:min(920px,calc(100% - 48px))!important;margin:0 auto 78px!important;padding:72px clamp(42px,5vw,66px)!important}
+  .chapter h3{font-size:1.32rem!important;margin-top:42px!important}
+  .chapter h4{font-size:1.02rem!important;margin-top:25px!important}
+  .chapter p{font-size:.9rem!important;line-height:1.9!important;margin-bottom:15px!important}
+  .chapter li{font-size:.86rem!important;line-height:1.75!important;margin-bottom:8px!important}
+  .chapter-button{min-height:88px!important;padding:18px 21px!important;gap:16px!important}
+  .chapter-header{margin-bottom:34px!important}
+  .quote{margin:28px 0!important;padding:21px 25px!important}
+}
+@media (min-width: 1500px){
+  .chapter{width:min(960px,calc(100% - 64px))!important}
+  .summary{width:min(960px,100%)!important}
+}
+</style>
 </head>
 
 
