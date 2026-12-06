@@ -1693,7 +1693,18 @@ textarea{min-height:110px!important}
 .inicio-nota{margin:17px 2px 0;color:#887c91;font:.68rem/1.5 Manrope,sans-serif}
 @media(max-width:640px){.inicio-hero{padding:17px;gap:15px}.inicio-avatar{flex-basis:84px;width:84px;height:84px}.inicio-resumo-grid{grid-template-columns:minmax(0,1fr);gap:12px}.inicio-wide{grid-column:auto}.inicio-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.inicio-card{padding:17px}}
 </style>
-</head>
+<style id="nexus-inicio-history-style">
+.inicio-history{margin-top:23px;padding:22px;border:1px solid rgba(190,150,215,.17);border-radius:13px;background:rgba(15,11,20,.55)}
+.inicio-history-head h3{margin:5px 0 16px;color:#f0e2fa;font:500 1.15rem Cinzel,serif}
+.inicio-history-list{display:grid;gap:9px}
+.inicio-history-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid rgba(190,150,215,.12);border-radius:9px;background:rgba(129,85,155,.08)}
+.inicio-history-change{color:#e6d8ef;font:500 .76rem/1.6 Manrope,sans-serif;overflow-wrap:anywhere}
+.inicio-history-change strong{color:#cda8e9;font-weight:700}
+.inicio-history-meta{flex:0 0 auto;text-align:right;color:#93869e;font:500 .62rem/1.6 Manrope,sans-serif}
+.inicio-history-actor{display:block;color:#d2b4e8;letter-spacing:.08em}
+.inicio-history-empty{margin:0;color:#978ba1;font:.75rem/1.7 Manrope,sans-serif}
+@media(max-width:640px){.inicio-history{padding:17px}.inicio-history-item{display:block}.inicio-history-meta{text-align:left;margin-top:6px}}
+</style></head>
 
 
 <body data-nexus-protected>
@@ -1812,6 +1823,10 @@ textarea{min-height:110px!important}
   <article class="inicio-card inicio-wide"><span class="inicio-card-label">ANOTAÇÕES</span><p id="inicioDiario">Seu diário ainda está vazio.</p></article>
  </div>
  <p class="inicio-nota">Este painel é um resumo automático. Para alterar qualquer informação, acesse a categoria correspondente.</p>
+ <section class="inicio-history" aria-labelledby="inicioHistoricoTitulo">
+  <div class="inicio-history-head"><span class="inicio-card-label">MEMÓRIA DA JORNADA</span><h3 id="inicioHistoricoTitulo">Registro de alterações</h3></div>
+  <div id="inicioHistorico" class="inicio-history-list"><p class="inicio-history-empty">As alterações feitas nesta ficha aparecerão aqui.</p></div>
+ </section>
 </section>
 <section class="secao" id="identidade" data-ficha-section="true" data-category="perfil">
 
@@ -4840,6 +4855,27 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.ficha-tab').forEach(tab=>tab.addEventListener('click',()=>setTimeout(updateInicio,80)));
 });
 </script>
-</body>
+<script id="nexus-inicio-history-script">
+document.addEventListener('DOMContentLoaded',async()=>{
+ const box=document.getElementById('inicioHistorico');if(!box||!window.NexusAuth)return;
+ const labelFor=field=>{const el=document.getElementById(field);const label=document.querySelector('label[for="'+CSS.escape(field)+'"]')||el?.closest('.campo,.atributo,.field')?.querySelector('label');if(label)return label.textContent.trim().replace(/[:：]$/,'');return String(field).replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase())};
+ const val=v=>v===null||v===undefined||v===''?'—':typeof v==='boolean'?(v?'Sim':'Não'):String(v);
+ try{
+  const rows=await NexusAuth.loadAudit();
+  box.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='inicio-history-empty';p.textContent='Nenhuma alteração registrada ainda. Quando a ficha for modificada, o histórico aparecerá aqui.';box.append(p);return}
+  rows.forEach(row=>{
+   const card=document.createElement('article');card.className='inicio-history-item';
+   const changes=Array.isArray(row.changes)?row.changes:[];
+   const left=document.createElement('div');left.className='inicio-history-change';
+   changes.forEach((change,index)=>{if(index)left.append(document.createTextNode(' · '));const strong=document.createElement('strong');strong.textContent=labelFor(change.field);left.append(strong,document.createTextNode(' '+val(change.from)+' → '+val(change.to)))});
+   const meta=document.createElement('div');meta.className='inicio-history-meta';
+   const actor=document.createElement('span');actor.className='inicio-history-actor';actor.textContent=row.actor_label==='Administrador'?'(Administrador)':'(Jogador)';
+   const date=document.createElement('time');date.dateTime=row.created_at;date.textContent=new Date(row.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+   meta.append(actor,date);card.append(left,meta);box.append(card);
+  });
+ }catch(e){console.error('Nexus history:',e);box.innerHTML='<p class="inicio-history-empty">Não foi possível carregar o registro agora.</p>'}
+});
+</script></body>
 
 </html>
