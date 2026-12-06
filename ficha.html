@@ -1514,6 +1514,70 @@ body:after{z-index:-2!important;pointer-events:none!important}
  filter:drop-shadow(0 0 12px #b77aff80)!important;flex:0 0 auto!important
 }
 @media(max-width:700px){.ficha-brand-symbol{width:29px!important;height:29px!important}}
+</style><style id="nexus-ficha-dashboard-redesign">
+:root{--fd-bg:#090610;--fd-panel:rgba(19,13,27,.88);--fd-line:rgba(196,157,224,.2);--fd-lilac:#d9b9f2;--fd-muted:#aa9bb7;--fd-glow:rgba(162,105,208,.18)}
+.container{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:22px!important;row-gap:24px!important;width:min(1180px,calc(100% - 64px))!important;max-width:1180px!important;margin:40px auto 110px!important}
+.cabecalho,.ficha-navigation{grid-column:1/-1!important}
+.cabecalho{padding:30px 0 18px!important;margin:0!important;text-align:center!important}
+.cabecalho .ficha-kicker{font:600 .66rem Manrope,sans-serif!important;letter-spacing:.34em!important;color:#b98bd6!important;margin:0 0 15px!important}
+.cabecalho h1{font-size:clamp(3rem,7vw,5.4rem)!important;letter-spacing:.25em!important;text-shadow:0 0 28px rgba(184,130,224,.3)!important;margin:0!important}
+.cabecalho>p:not(.ficha-kicker){font:500 .68rem Manrope,sans-serif!important;letter-spacing:.35em!important;color:#c7a9dc!important;margin:10px 0 0!important}
+.ficha-subtitle{margin-top:17px!important;color:#9f91aa!important;font:400 .83rem Manrope,sans-serif!important;letter-spacing:.08em!important}
+.ficha-navigation{position:sticky!important;top:75px!important;z-index:80!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:7px!important;padding:12px!important;border:1px solid var(--fd-line)!important;border-radius:14px!important;background:rgba(12,8,18,.86)!important;backdrop-filter:blur(18px)!important;box-shadow:0 12px 36px #0005!important}
+.ficha-navigation a{display:inline-flex!important;align-items:center!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:999px!important;color:#bdb0c9!important;text-decoration:none!important;font:500 .68rem Manrope,sans-serif!important;letter-spacing:.035em!important;transition:.2s!important}
+.ficha-navigation a:hover,.ficha-navigation a.active{color:#f0e4fa!important;border-color:rgba(199,151,230,.32)!important;background:rgba(118,72,150,.2)!important;box-shadow:0 0 18px rgba(153,94,192,.1)!important}
+.secao{grid-column:span 6!important;align-self:start!important;margin:0!important;padding:clamp(22px,2.8vw,34px)!important;border:1px solid var(--fd-line)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(25,17,35,.94),rgba(12,9,18,.95))!important;box-shadow:0 20px 52px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.035)!important;backdrop-filter:blur(14px)!important;transition:border-color .25s,transform .25s,box-shadow .25s!important;scroll-margin-top:155px!important}
+.secao:hover{border-color:rgba(197,151,230,.34)!important;box-shadow:0 24px 58px rgba(0,0,0,.3),0 0 25px rgba(142,83,180,.07)!important}
+.secao:before{content:"";position:absolute;top:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,rgba(207,168,234,.52),transparent);pointer-events:none}
+#identidade,#atributos,#status,#efeitos,#armas{grid-column:1/-1!important}
+#nexo{grid-column:span 5!important}
+#progressao{grid-column:span 7!important}
+#renomes{grid-column:span 4!important}
+#diario,#habilidades,#inventario,#caracteristicas{grid-column:span 6!important}
+.secao h2,.nexo-titulo{display:flex!important;align-items:center!important;gap:12px!important;font:500 1rem Cinzel,Georgia,serif!important;letter-spacing:.16em!important;color:#e0c9ef!important}
+.secao h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(196,157,224,.25),transparent)}
+.secao .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+#identidade .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#nexo .status-valores{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#renomes .grid{grid-template-columns:1fr!important}
+#atributos .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#status .status-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#efeitos .efeitos-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+#habilidades .habilidades{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#inventario .grid,#caracteristicas .caracteristicas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.campo{min-width:0!important}
+.campo label,.atributo label,.status-valores label{font-size:.68rem!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#b9a9c7!important}
+input,select,textarea{border-radius:8px!important;background:rgba(7,5,12,.58)!important;border-color:rgba(190,151,217,.22)!important}
+input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shadow:0 0 0 3px rgba(164,112,207,.11),0 0 18px rgba(164,112,207,.1)!important}
+.foto-area{display:flex!important;align-items:center!important;gap:22px!important;margin-bottom:22px!important}
+.foto{width:150px!important;height:190px!important;flex:0 0 auto!important}
+.status-card,.efeitos-card,.atributo,.habilidade,.status-box,.efeito-numerico{border:1px solid rgba(190,151,217,.17)!important;border-radius:9px!important;background:rgba(7,5,13,.42)!important}
+.status-card{padding:17px!important}
+.status-card h3,.habilidade span{font-family:Cinzel,Georgia,serif!important;font-size:.78rem!important;letter-spacing:.07em!important;color:#d9c4e8!important}
+.tabela-wrapper{border:1px solid rgba(190,151,217,.19)!important;border-radius:10px!important}
+.tabela-armas th{padding:13px 10px!important;font:500 .66rem Cinzel,serif!important;letter-spacing:.1em!important}
+.tabela-armas td{padding:8px!important}
+.diario textarea{min-height:250px!important}
+#nexusSaveStatus{z-index:1300!important}
+@media(max-width:900px){
+ .container{width:calc(100% - 34px)!important;column-gap:14px!important}
+ #identidade .grid,#atributos .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #status .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ficha-navigation{top:64px!important;justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+ .ficha-navigation a{white-space:nowrap!important}
+}
+@media(max-width:640px){
+ .container{display:block!important;width:calc(100% - 24px)!important;margin:22px auto 90px!important}
+ .cabecalho{padding:22px 0!important}
+ .cabecalho h1{font-size:2.8rem!important}
+ .ficha-navigation{position:relative!important;top:auto!important;margin:0 0 20px!important;justify-content:flex-start!important}
+ .secao,#nexo,#progressao,#renomes,#diario,#habilidades,#inventario,#caracteristicas{margin:0 0 16px!important;padding:21px 17px!important}
+ .secao .grid,#identidade .grid,#atributos .grid,#status .status-grid,#efeitos .efeitos-grid,#habilidades .habilidades,#inventario .grid,#caracteristicas .caracteristicas{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #nexo .status-valores{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .foto{width:116px!important;height:150px!important}
+ .tabela-armas{min-width:640px!important}
+}
+@media(max-width:390px){.secao .grid,#identidade .grid,#atributos .grid,#status .status-grid,#efeitos .efeitos-grid,#habilidades .habilidades,#inventario .grid,#caracteristicas .caracteristicas{grid-template-columns:1fr!important}}
 </style></head>
 
 
@@ -1575,7 +1639,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
     >
 
 </audio>
-<div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música"><span id="musicPauseIcon">▶</span></button></div>
+<div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música"><span id="musicPauseIcon"></span></button></div>
 <main class="container">
 
 
@@ -1584,19 +1648,24 @@ body:after{z-index:-2!important;pointer-events:none!important}
 ===================================================== -->
 
 <div class="cabecalho">
-
+    <p class="ficha-kicker">REGISTRO DE PERSONAGEM</p>
     <h1>NEXUS</h1>
-
     <p>FICHA DO PERSONAGEM</p>
-
+    <div class="ficha-subtitle">Uma jornada. Uma história. Um legado.</div>
 </div>
+<nav class="ficha-navigation" aria-label="Navegação da ficha">
+  <a href="#identidade">Identidade</a><a href="#nexo">Nexo</a><a href="#progressao">Progressão</a>
+  <a href="#renomes">Renomes</a><a href="#atributos">Atributos</a><a href="#status">Status</a>
+  <a href="#efeitos">Efeitos</a><a href="#armas">Armas</a><a href="#diario">Diário</a>
+  <a href="#habilidades">Habilidades</a><a href="#inventario">Inventário</a><a href="#caracteristicas">Características</a>
+</nav>
 
 
 <!-- =====================================================
      IDENTIDADE
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="identidade" data-ficha-section="true"">
 
     <h2>IDENTIDADE</h2>
 
@@ -1615,7 +1684,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
                 class="foto-vazio"
             >
 
-                🖼️<br>
+                <br>
                 Foto do personagem
 
             </div>
@@ -1686,10 +1755,10 @@ body:after{z-index:-2!important;pointer-events:none!important}
      NEXO
 ===================================================== -->
 
-<section class="secao nexo">
+<section class="secao nexo" id="nexo" data-ficha-section="true">
 
     <div class="nexo-titulo">
-        NEXO ✨
+        NEXO 
     </div>
 
 
@@ -1838,7 +1907,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      PROGRESSÃO
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="progressao" data-ficha-section="true"">
 
     <h2>PROGRESSÃO</h2>
 
@@ -1928,7 +1997,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      RENOMES
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="renomes" data-ficha-section="true"">
 
     <h2>RENOMES</h2>
 
@@ -1969,7 +2038,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      ATRIBUTOS
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="atributos" data-ficha-section="true"">
 
     <h2>ATRIBUTOS</h2>
 
@@ -2027,7 +2096,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
             id="avisoPontos"
             class="aviso-pontos"
         >
-            ⚠️ Você ultrapassou a quantidade de pontos disponível!
+             Você ultrapassou a quantidade de pontos disponível!
         </div>
 
     </div>
@@ -2089,7 +2158,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      STATUS
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="status" data-ficha-section="true"">
 
     <h2>STATUS</h2>
 
@@ -2100,7 +2169,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>❤️ Pontos de Vida</h3>
+            <h3> Pontos de Vida</h3>
 
             <div class="status-valores">
 
@@ -2151,7 +2220,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>🧠 Sanidade</h3>
+            <h3> Sanidade</h3>
 
             <div class="status-valores">
 
@@ -2202,7 +2271,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>☣️ Contaminação</h3>
+            <h3> Contaminação</h3>
 
             <div class="status-valores">
 
@@ -2253,7 +2322,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>🧠 Esforço Mental</h3>
+            <h3> Esforço Mental</h3>
 
             <div class="status-valores">
 
@@ -2304,7 +2373,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>💪 Esforço Físico</h3>
+            <h3> Esforço Físico</h3>
 
             <div class="status-valores">
 
@@ -2355,7 +2424,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="status-card">
 
-            <h3>⚡ Sobrecarga</h3>
+            <h3> Sobrecarga</h3>
 
             <div class="status-valores">
 
@@ -2410,7 +2479,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      STATUS NEGATIVOS / POSITIVOS
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="efeitos" data-ficha-section="true"">
 
     <h2>STATUS POSITIVOS E NEGATIVOS</h2>
 
@@ -2421,7 +2490,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="efeitos-card debuffs">
 
-            <h3>🔻 STATUS NEGATIVO — DEBUFFS</h3>
+            <h3> STATUS NEGATIVO — DEBUFFS</h3>
 
 
             <div class="efeito-numerico">
@@ -2565,7 +2634,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
 
         <div class="efeitos-card buffs">
 
-            <h3>🔺 STATUS POSITIVO — BUFFS</h3>
+            <h3> STATUS POSITIVO — BUFFS</h3>
 
             <div class="efeitos-marcadores">
 
@@ -2642,7 +2711,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      ATAQUES E ARMAS
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="armas" data-ficha-section="true"">
 
     <h2>
         ATAQUES E ARMAS
@@ -2724,7 +2793,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      DIÁRIO
 ===================================================== -->
 
-<section class="secao diario">
+<section class="secao diario" id="diario" data-ficha-section="true">
 
     <h2>DIÁRIO DE ANOTAÇÕES</h2>
 
@@ -2749,7 +2818,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      HABILIDADES
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="habilidades" data-ficha-section="true"">
 
     <h2>HABILIDADES</h2>
 
@@ -2930,7 +2999,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      INVENTÁRIO
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="inventario" data-ficha-section="true"">
 
     <h2>INVENTÁRIO</h2>
 
@@ -3021,7 +3090,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      CARACTERÍSTICAS
 ===================================================== -->
 
-<section class="secao">
+<section class="secao" id="caracteristicas" data-ficha-section="true"">
 
     <h2>CARACTERÍSTICAS</h2>
 
@@ -4543,6 +4612,21 @@ function nexusStatus(text,show=true){const el=document.getElementById('nexusSave
 async function nexusSaveNow(){if(!nexusReadyToSave)return;if(nexusSaving){nexusSaveAgain=true;return}nexusSaving=true;try{await NexusAuth.saveSheet(obterDadosFicha());nexusStatus('Ficha salva na nuvem')}catch(e){console.error('Nexus cloud save:',e);nexusStatus('Falha ao salvar — verifique sua conexão')}finally{nexusSaving=false;if(nexusSaveAgain){nexusSaveAgain=false;nexusSaveNow()}}}
 function nexusScheduleSave(){if(!nexusReadyToSave)return;nexusStatus('Salvando…');clearTimeout(nexusSaveTimer);nexusSaveTimer=setTimeout(nexusSaveNow,650)}
 document.addEventListener('DOMContentLoaded',async()=>{const status=document.createElement('div');status.id='nexusSaveStatus';status.setAttribute('aria-live','polite');status.style.cssText='position:fixed;right:20px;bottom:20px;z-index:1200;padding:10px 15px;border:1px solid rgba(201,163,238,.38);border-radius:12px;background:rgba(22,13,34,.94);color:#e8d8fa;font:11px Manrope;backdrop-filter:blur(14px);box-shadow:0 8px 28px #0006;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none';const statusStyle=document.createElement('style');statusStyle.textContent='#nexusSaveStatus.visible{opacity:1!important;visibility:visible!important;transform:translateY(0)!important}';document.head.append(statusStyle);document.body.append(status);try{const saved=await NexusAuth.loadSheet();if(saved)restaurarFicha(saved);nexusReadyToSave=true;}catch(e){console.error('Nexus cloud load:',e);status.textContent='Não foi possível carregar. Entre novamente.';return}document.addEventListener('input',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('change',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('click',e=>{if(e.target.closest('.controle-efeito button,.botao-remover,.botao-nova,[onclick*="alterarEfeito"],[onclick*="novaArma"]'))nexusScheduleSave()});});
-</script><script>(()=>{const a=document.getElementById("musica"),c=document.getElementById("soundControl"),l=document.getElementById("musicLabel"),b=document.getElementById("musicButton"),p=document.getElementById("musicPauseButton"),i=document.getElementById("musicPauseIcon");function sync(){const on=!a.paused&&!a.ended;c.classList.toggle("playing",on);i.textContent=on?"Ⅱ":"▶";p.setAttribute("aria-label",on?"Pausar música":"Reproduzir música");p.title=on?"Pausar música":"Reproduzir música"}b.addEventListener("click",()=>{l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))});p.addEventListener("click",async()=>{if(a.paused){a.volume=.45;i.textContent="…";try{await a.play()}catch(e){l.textContent="Não foi possível reproduzir";l.hidden=false;b.setAttribute("aria-expanded","true")}}else a.pause();sync()});a.addEventListener("play",sync);a.addEventListener("pause",sync);a.addEventListener("ended",sync);a.addEventListener("error",()=>{l.textContent="Áudio indisponível";l.hidden=false;b.setAttribute("aria-expanded","true")});sync()})();(()=>{const c=document.getElementById("fichaSky");if(!c)return;const x=c.getContext("2d");let w=0,h=0,d=1,stars=[];function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);const n=Math.min(220,Math.max(85,Math.floor(w*h/4800)));stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.55,s:.0015+Math.random()*.006,p:Math.random()*Math.PI*2}))}function draw(t){x.clearRect(0,0,w,h);for(const q of stars){const tw=.55+.45*Math.sin(t*q.s+q.p);x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle="rgba(239,220,255,"+(q.a*tw)+")";x.shadowBlur=q.r>1?9:4;x.shadowColor="#c99aff";x.fill()}x.shadowBlur=0;requestAnimationFrame(draw)}resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);document.addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,textarea,select,label"))return;const r=document.createElement("span");r.className="ficha-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",()=>r.remove(),{once:true})},{passive:true})})();</script></body>
+</script><script>(()=>{const a=document.getElementById("musica"),c=document.getElementById("soundControl"),l=document.getElementById("musicLabel"),b=document.getElementById("musicButton"),p=document.getElementById("musicPauseButton"),i=document.getElementById("musicPauseIcon");function sync(){const on=!a.paused&&!a.ended;c.classList.toggle("playing",on);i.textContent=on?"Ⅱ":"";p.setAttribute("aria-label",on?"Pausar música":"Reproduzir música");p.title=on?"Pausar música":"Reproduzir música"}b.addEventListener("click",()=>{l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))});p.addEventListener("click",async()=>{if(a.paused){a.volume=.45;i.textContent="…";try{await a.play()}catch(e){l.textContent="Não foi possível reproduzir";l.hidden=false;b.setAttribute("aria-expanded","true")}}else a.pause();sync()});a.addEventListener("play",sync);a.addEventListener("pause",sync);a.addEventListener("ended",sync);a.addEventListener("error",()=>{l.textContent="Áudio indisponível";l.hidden=false;b.setAttribute("aria-expanded","true")});sync()})();(()=>{const c=document.getElementById("fichaSky");if(!c)return;const x=c.getContext("2d");let w=0,h=0,d=1,stars=[];function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);const n=Math.min(220,Math.max(85,Math.floor(w*h/4800)));stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.55,s:.0015+Math.random()*.006,p:Math.random()*Math.PI*2}))}function draw(t){x.clearRect(0,0,w,h);for(const q of stars){const tw=.55+.45*Math.sin(t*q.s+q.p);x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle="rgba(239,220,255,"+(q.a*tw)+")";x.shadowBlur=q.r>1?9:4;x.shadowColor="#c99aff";x.fill()}x.shadowBlur=0;requestAnimationFrame(draw)}resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);document.addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,textarea,select,label"))return;const r=document.createElement("span");r.className="ficha-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",()=>r.remove(),{once:true})},{passive:true})})();</script><script id="nexus-ficha-navigation">
+document.addEventListener('DOMContentLoaded',()=>{
+ const links=[...document.querySelectorAll('.ficha-navigation a')];
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});
+  },{rootMargin:'-22% 0px -65% 0px',threshold:0});
+  targets.forEach(target=>observer.observe(target));
+ }
+ links.forEach(link=>link.addEventListener('click',event=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',link.getAttribute('href'));}
+ }));
+});
+</script></body>
 
 </html>
