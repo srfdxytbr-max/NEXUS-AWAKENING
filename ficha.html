@@ -1665,6 +1665,34 @@ textarea{min-height:110px!important}
 }
 @media(max-width:370px){.secao[data-category].categoria-visivel{padding:18px 14px!important}#efeitos .efeito-numerico{grid-template-columns:minmax(0,1fr)!important}#efeitos .controle-efeito{justify-content:flex-start!important}}
 </style>
+
+<style id="nexus-inicio-dashboard-style">
+.inicio-dashboard{display:none}
+.inicio-dashboard.categoria-visivel{display:block!important}
+.inicio-hero{display:flex;align-items:center;gap:24px;padding:25px;margin-bottom:22px;border:1px solid rgba(190,150,215,.2);border-radius:16px;background:linear-gradient(120deg,rgba(90,55,111,.24),rgba(18,12,25,.68))}
+.inicio-avatar{position:relative;flex:0 0 112px;width:112px;height:112px;overflow:hidden;border-radius:13px;border:1px solid rgba(193,151,219,.4);background:linear-gradient(145deg,#352442,#100b16);display:grid;place-items:center}
+.inicio-avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.inicio-avatar span{font:500 2.2rem Cinzel,serif;color:#d8b9ec}
+.inicio-kicker,.inicio-card-label{display:block;color:#ae8ac5;font:600 .62rem Manrope,sans-serif;letter-spacing:.2em}
+.inicio-identidade h2{margin:8px 0!important;padding:0!important;border:0!important;font:500 clamp(1.4rem,3vw,2rem) Cinzel,serif!important;color:#f0e4f7}
+.inicio-identidade p{margin:0;color:#b9acbf;font:400 .82rem Manrope,sans-serif}
+.inicio-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.inicio-chips span{padding:6px 10px;border-radius:999px;background:rgba(161,112,189,.13);border:1px solid rgba(190,150,215,.19);color:#d9c5e8;font:600 .65rem Manrope,sans-serif}
+.inicio-resumo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inicio-card{min-width:0;padding:20px;border:1px solid rgba(190,150,215,.17);border-radius:13px;background:rgba(15,11,20,.55)}
+.inicio-card-label{margin-bottom:15px}
+.inicio-wide{grid-column:1/-1}
+.inicio-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.inicio-info-grid div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.inicio-info-grid small,.inicio-card>small{color:#96899f;font:500 .66rem Manrope,sans-serif}
+.inicio-info-grid strong{color:#e5d9ec;font:500 .85rem Manrope,sans-serif;overflow-wrap:anywhere}
+.inicio-destaque{display:block;color:#f0e2fa;font:500 1.55rem Cinzel,serif;margin-bottom:6px}
+.inicio-atributos{display:flex;flex-wrap:wrap;gap:9px}
+.inicio-atributos span{padding:8px 11px;border-radius:8px;background:rgba(129,85,155,.12);color:#d9c9e2;font:500 .72rem Manrope,sans-serif}
+#inicioDiario{margin:0;color:#c4b6ce;font:.8rem/1.65 Manrope,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.inicio-nota{margin:17px 2px 0;color:#887c91;font:.68rem/1.5 Manrope,sans-serif}
+@media(max-width:640px){.inicio-hero{padding:17px;gap:15px}.inicio-avatar{flex-basis:84px;width:84px;height:84px}.inicio-resumo-grid{grid-template-columns:minmax(0,1fr);gap:12px}.inicio-wide{grid-column:auto}.inicio-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.inicio-card{padding:17px}}
+</style>
 </head>
 
 
@@ -1741,7 +1769,8 @@ textarea{min-height:110px!important}
     <div class="ficha-subtitle">Uma jornada. Uma história. Um legado.</div>
 </div>
 <nav class="ficha-navigation" aria-label="Categorias da ficha" role="tablist">
-  <button type="button" class="ficha-tab active" data-category="perfil" role="tab" aria-selected="true">Perfil</button>
+  <button type="button" class="ficha-tab active" data-category="inicio" role="tab" aria-selected="true">Início</button>
+  <button type="button" class="ficha-tab" data-category="perfil" role="tab" aria-selected="false">Perfil</button>
   <button type="button" class="ficha-tab" data-category="desenvolvimento" role="tab" aria-selected="false">Desenvolvimento</button>
   <button type="button" class="ficha-tab" data-category="condicao" role="tab" aria-selected="false">Condição</button>
   <button type="button" class="ficha-tab" data-category="combate" role="tab" aria-selected="false">Combate</button>
@@ -1758,6 +1787,32 @@ textarea{min-height:110px!important}
      IDENTIDADE
 ===================================================== -->
 
+<section class="secao inicio-dashboard" id="resumoInicio" data-ficha-section="true" data-category="inicio">
+ <div class="inicio-hero">
+  <div class="inicio-avatar"><img id="inicioFoto" alt="Retrato do personagem" hidden><span id="inicioFotoFallback">N</span></div>
+  <div class="inicio-identidade">
+   <span class="inicio-kicker">VISÃO GERAL DO PERSONAGEM</span>
+   <h2 id="inicioNome">Personagem sem nome</h2>
+   <p id="inicioSubtitulo">Preencha sua identidade para começar a construir sua história.</p>
+   <div class="inicio-chips"><span id="inicioNivel">Nível —</span><span id="inicioCargo">Cargo não definido</span></div>
+  </div>
+ </div>
+ <div class="inicio-resumo-grid">
+  <article class="inicio-card inicio-wide"><span class="inicio-card-label">IDENTIDADE</span><div class="inicio-info-grid">
+   <div><small>Idade</small><strong id="inicioIdade">—</strong></div>
+   <div><small>Origem</small><strong id="inicioOrigem">—</strong></div>
+   <div><small>Gênero</small><strong id="inicioGenero">—</strong></div>
+   <div><small>Altura</small><strong id="inicioAltura">—</strong></div>
+  </div></article>
+  <article class="inicio-card"><span class="inicio-card-label">NEXO</span><strong class="inicio-destaque" id="inicioNexo">— / —</strong><small>Energia atual e limite</small></article>
+  <article class="inicio-card"><span class="inicio-card-label">PONTOS DE VIDA</span><strong class="inicio-destaque" id="inicioVida">— / —</strong><small>Condição física</small></article>
+  <article class="inicio-card inicio-wide"><span class="inicio-card-label">ATRIBUTOS</span><div id="inicioAtributos" class="inicio-atributos"><span>Os atributos aparecerão aqui quando forem preenchidos.</span></div></article>
+  <article class="inicio-card"><span class="inicio-card-label">COMBATE</span><strong class="inicio-destaque" id="inicioArmas">0</strong><small>Armas e ataques cadastrados</small></article>
+  <article class="inicio-card"><span class="inicio-card-label">HABILIDADES</span><strong class="inicio-destaque" id="inicioHabilidades">0</strong><small>Habilidades desenvolvidas</small></article>
+  <article class="inicio-card inicio-wide"><span class="inicio-card-label">ANOTAÇÕES</span><p id="inicioDiario">Seu diário ainda está vazio.</p></article>
+ </div>
+ <p class="inicio-nota">Este painel é um resumo automático. Para alterar qualquer informação, acesse a categoria correspondente.</p>
+</section>
 <section class="secao" id="identidade" data-ficha-section="true" data-category="perfil">
 
     <h2>IDENTIDADE</h2>
@@ -4712,6 +4767,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const title=document.getElementById('categoriaTitulo');
  const description=document.getElementById('categoriaDescricao');
  const content={
+  inicio:['Início','Resumo geral da ficha e informações principais do personagem.'],
   perfil:['Perfil do personagem','Identidade, aparência e conexão com o NEXO.'],
   desenvolvimento:['Desenvolvimento','Progressão, renomes e distribuição de atributos.'],
   condicao:['Condição','Acompanhe os status, limites e efeitos ativos.'],
@@ -4752,6 +4808,38 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  activate('perfil');
 });
-</script></body>
+</script>
+<script id="nexus-inicio-dashboard-script">
+document.addEventListener('DOMContentLoaded',()=>{
+ const get=id=>document.getElementById(id);
+ const value=id=>{const el=get(id);return el&&String(el.value||'').trim()?String(el.value).trim():'—'};
+ const put=(id,text)=>{const el=get(id);if(el)el.textContent=text};
+ function updateInicio(){
+  const nome=value('nome'), cargo=value('cargo'), nivel=value('nivelAtual');
+  put('inicioNome',nome==='—'?'Personagem sem nome':nome);
+  put('inicioSubtitulo',[value('origem')!=='—'?value('origem'):null,value('genero')!=='—'?value('genero'):null].filter(Boolean).join(' • ')||'Sua jornada começa aqui.');
+  put('inicioNivel','Nível '+(nivel==='—'?'—':nivel));
+  put('inicioCargo',cargo==='—'?'Cargo não definido':cargo);
+  put('inicioIdade',value('idade'));put('inicioOrigem',value('origem'));put('inicioGenero',value('genero'));put('inicioAltura',value('altura'));
+  put('inicioNexo',value('vidaNucleo')+' / '+value('limiteNucleo'));
+  put('inicioVida',value('vidaAtual')+' / '+value('limiteVida'));
+  const photo=get('fotoPersonagem'),preview=get('inicioFoto'),fallback=get('inicioFotoFallback');
+  if(photo&&photo.getAttribute('src')){preview.src=photo.src;preview.hidden=false;fallback.hidden=true}else{preview.hidden=true;fallback.hidden=false;fallback.textContent=nome==='—'?'N':nome.charAt(0).toUpperCase()}
+  const attrs=[...document.querySelectorAll('#atributos .atributo')].map(card=>{const label=card.querySelector('label')?.textContent?.trim();const input=card.querySelector('input');return label&&input?{label,value:input.value}:null}).filter(x=>x&&x.value!==''&&Number(x.value)!==0);
+  const wrap=get('inicioAtributos');if(wrap){wrap.replaceChildren();if(attrs.length){attrs.forEach(a=>{const tag=document.createElement('span');tag.textContent=a.label+' · '+a.value;wrap.append(tag)})}else{const tag=document.createElement('span');tag.textContent='Nenhum atributo distribuído ainda.';wrap.append(tag)}}
+  const weapons=get('listaArmas');put('inicioArmas',weapons?[...weapons.querySelectorAll('tr')].filter(row=>!row.classList.contains('exemplo')).length:0);
+  const skills=[...document.querySelectorAll('#habilidades input')].filter(input=>Number(input.value)>0).length;put('inicioHabilidades',skills);
+  const diary=value('diario');put('inicioDiario',diary==='—'?'Seu diário ainda está vazio.':diary.length>260?diary.slice(0,260)+'…':diary);
+ }
+ document.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',updateInicio);el.addEventListener('change',updateInicio)});
+ const photo=get('fotoInput');if(photo)photo.addEventListener('change',()=>setTimeout(updateInicio,100));
+ const originalActivate=window.activateFichaCategory;
+ updateInicio();
+ const tabInicio=document.querySelector('.ficha-tab[data-category="inicio"]');
+ if(tabInicio)tabInicio.addEventListener('click',updateInicio);
+ document.querySelectorAll('.ficha-tab').forEach(tab=>tab.addEventListener('click',()=>setTimeout(updateInicio,80)));
+});
+</script>
+</body>
 
 </html>
