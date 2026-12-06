@@ -4417,6 +4417,8 @@ document.addEventListener(
 
 </script>
 
-<script src="auth.js"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script>
+let nexusSaveTimer;async function nexusSaveNow(){try{await NexusAuth.saveSheet(obterDadosFicha());const s=document.getElementById('nexusSaveStatus');if(s)s.textContent='Salvo na nuvem'}catch(e){console.error(e);const s=document.getElementById('nexusSaveStatus');if(s)s.textContent='Não foi possível salvar'}}function nexusScheduleSave(){const s=document.getElementById('nexusSaveStatus');if(s)s.textContent='Salvando…';clearTimeout(nexusSaveTimer);nexusSaveTimer=setTimeout(nexusSaveNow,900)}document.addEventListener('DOMContentLoaded',async()=>{const status=document.createElement('div');status.id='nexusSaveStatus';status.textContent='Sincronizando ficha…';status.style.cssText='position:fixed;right:14px;bottom:14px;z-index:50;padding:9px 13px;border:1px solid #c9a3ee55;border-radius:10px;background:#160d22dd;color:#e8d8fa;font:11px Manrope';document.body.append(status);try{const saved=await NexusAuth.loadSheet();if(saved)restaurarFicha(saved);status.textContent='Ficha sincronizada'}catch(e){status.textContent='Entre para sincronizar';console.error(e)}document.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',nexusScheduleSave);el.addEventListener('change',nexusScheduleSave)})});
+</script></body>
 
 </html>
