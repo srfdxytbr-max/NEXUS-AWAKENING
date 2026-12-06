@@ -4768,7 +4768,7 @@ document.addEventListener(
 
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js?v=20261206-admin2"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js?v=20261206-admin3"></script><script>
 let nexusSaveTimer=null,nexusReadyToSave=false,nexusSaving=false,nexusSaveAgain=false;
 let nexusStatusTimer=null;
 function nexusStatus(text,show=true){const el=document.getElementById('nexusSaveStatus');if(!el)return;el.textContent=text;el.classList.toggle('visible',show);if(nexusStatusTimer)clearTimeout(nexusStatusTimer);if(show&&text==='Ficha salva na nuvem')nexusStatusTimer=setTimeout(()=>el.classList.remove('visible'),2800)}
