@@ -4866,7 +4866,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   if(!rows.length){const p=document.createElement('p');p.className='inicio-history-empty';p.textContent='Nenhuma alteração registrada ainda. Quando a ficha for modificada, o histórico aparecerá aqui.';box.append(p);return}
   rows.forEach(row=>{
    const card=document.createElement('article');card.className='inicio-history-item';
-   const changes=Array.isArray(row.changes)?row.changes:[];
+   const changes=(Array.isArray(row.changes)?row.changes:[]).filter(change=>!['foto','fotoPersonagem'].includes(change.field));
    const left=document.createElement('div');left.className='inicio-history-change';
    changes.forEach((change,index)=>{if(index)left.append(document.createTextNode(' · '));const strong=document.createElement('strong');strong.textContent=labelFor(change.field);left.append(strong,document.createTextNode(' '+val(change.from)+' → '+val(change.to)))});
    const meta=document.createElement('div');meta.className='inicio-history-meta';
