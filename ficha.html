@@ -1339,9 +1339,9 @@ input[type=number]::-webkit-outer-spin-button{
 :root{--nx-text:#e8e1ef;--nx-muted:#bdb3c4;--nx-border:rgba(192,129,218,.22);--nx-glow:rgba(112,43,145,.16)}
 html{scroll-behavior:smooth}
 body{position:relative;isolation:isolate;min-height:100vh;overflow-x:hidden;color:var(--nx-text)!important;background:#08050d!important;font-family:"Libre Baskerville",Georgia,serif!important}
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(7,3,12,.56),rgba(7,3,12,.82)),url("https://i.pinimg.com/originals/a3/9b/66/a39b666e8432df8033c05559e61569b7.gif");background-size:cover;background-position:center;background-repeat:no-repeat;animation:nxFichaBg 22s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:36vh;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.24),transparent)}
-@keyframes nxFichaBg{from{transform:scale(1)}to{transform:scale(1.045)}}
+body:before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at 50% 8%,rgba(82,39,108,.42),transparent 42%),radial-gradient(ellipse at 12% 42%,rgba(56,32,79,.26),transparent 38%),radial-gradient(ellipse at 88% 72%,rgba(74,35,91,.2),transparent 40%),linear-gradient(155deg,#100a18 0%,#090610 48%,#06040a 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(8,5,13,.08),rgba(5,3,8,.48)),radial-gradient(ellipse at center,transparent 28%,rgba(0,0,0,.32) 100%)}
+
 .topo{position:sticky;top:0;z-index:1000;gap:12px;padding:12px clamp(16px,4vw,48px)!important;background:rgba(10,7,15,.78)!important;border-bottom:1px solid var(--nx-border)!important;backdrop-filter:blur(18px);box-shadow:0 8px 35px rgba(0,0,0,.22)!important}
 .topo-esquerda,.topo-direita{gap:9px!important}
 .topo button,.topo a,.botao-nova,.botao-remover{font-family:"Manrope",sans-serif!important;border-radius:9px!important;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s!important}
@@ -1393,11 +1393,12 @@ textarea{line-height:1.75!important}
 @media(min-width:1000px){.container{width:min(1020px,calc(100% - 72px))!important;margin-top:54px!important}.secao{padding:34px 40px!important;margin-bottom:24px!important}.cabecalho h1{font-size:3.65rem!important}.grid,.nexo-grid,.status-grid{gap:17px!important}input,select,textarea{font-size:.82rem!important;padding:10px 12px!important}.foto{width:170px!important;height:214px!important}.efeitos-card{padding:19px!important}.diario textarea{min-height:260px!important}.caracteristicas textarea{min-height:210px!important}}
 @media(max-width:750px){.container{width:calc(100% - 24px)!important;margin:26px auto 58px!important}.cabecalho{margin-bottom:30px!important}.cabecalho h1{font-size:clamp(2.1rem,10vw,3rem)!important;letter-spacing:.14em!important}.cabecalho p{font-size:.58rem!important;letter-spacing:.22em!important}.secao{padding:22px 18px!important;border-radius:5px!important}.secao h2{font-size:.95rem!important}.topo{gap:9px!important;padding:10px 12px!important}.topo-esquerda,.topo-direita{gap:7px!important}.topo button,.topo a{font-size:11px!important;padding:8px 10px!important}}
 @media(prefers-reduced-motion:reduce){.secao,.cabecalho{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+<style id="nexus-ficha-atmosphere">#fichaSky{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}.ficha-nebula{position:fixed;z-index:-2;pointer-events:none;border-radius:50%;filter:blur(55px);opacity:.24;animation:fichaNebulaDrift 24s ease-in-out infinite alternate}.ficha-nebula-a{width:380px;height:280px;top:7%;left:-140px;background:radial-gradient(ellipse,rgba(133,72,169,.38),transparent 70%)}.ficha-nebula-b{width:440px;height:320px;right:-180px;bottom:8%;background:radial-gradient(ellipse,rgba(93,48,127,.32),transparent 70%);animation-delay:-11s}@keyframes fichaNebulaDrift{to{transform:translate(35px,-24px) scale(1.12)}}.ficha-shooting-star{position:fixed;z-index:-1;width:170px;height:1px;pointer-events:none;opacity:0;transform:rotate(35deg);background:linear-gradient(90deg,transparent,rgba(224,192,255,.35),#f4eaff);filter:drop-shadow(0 0 5px #c99aff);animation:fichaShoot 9s linear infinite}.ficha-shooting-one{top:17%;left:-20%;animation-delay:1.5s}.ficha-shooting-two{top:61%;left:-25%;animation-delay:6s;animation-duration:12s}@keyframes fichaShoot{0%,72%{opacity:0;transform:translate3d(0,0,0) rotate(35deg)}75%{opacity:.9}100%{opacity:0;transform:translate3d(125vw,65vh,0) rotate(35deg)}}.topo{position:relative!important;display:flex;align-items:center;justify-content:space-between!important;padding:16px clamp(18px,4vw,52px)!important;background:linear-gradient(180deg,rgba(9,6,14,.88),rgba(9,6,14,.48))!important;border-bottom:1px solid rgba(192,129,218,.14)!important;box-shadow:0 8px 35px rgba(0,0,0,.15)!important}.topo .voltar-menu{display:inline-flex;align-items:center;gap:10px;padding:10px 15px!important;border:1px solid rgba(192,129,218,.26)!important;border-radius:8px!important;background:rgba(25,15,33,.56)!important;color:#e8d9f2!important;font-family:Manrope,sans-serif!important;font-size:.76rem;text-decoration:none;backdrop-filter:blur(12px)}.topo .voltar-menu span{font-size:1.1rem;color:#c99be0}.topo-direita button{font-size:.72rem!important;padding:9px 13px!important}.sound{position:fixed;left:24px;bottom:22px;z-index:1100;margin:0;display:flex;align-items:center;gap:10px}.sound button{font-family:Manrope,sans-serif!important;cursor:pointer}.sound .music-indicator{display:flex;align-items:center;justify-content:center;gap:9px;min-width:42px;height:42px;padding:0 12px;border:1px solid rgba(216,186,255,.38);border-radius:13px;background:rgba(19,10,31,.9);backdrop-filter:blur(14px);color:#ead9ff;box-shadow:0 7px 25px #0006}.sound .music-indicator #musicLabel{font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.sound .equalizer{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:15px;height:17px;margin:0}.sound .equalizer i{width:3px;height:5px;border-radius:3px;background:#c99bff;transform-origin:center}.sound.playing .equalizer i{animation:fichaEq .65s ease-in-out infinite alternate}.sound.playing .equalizer i:nth-child(2){animation-delay:.16s}.sound.playing .equalizer i:nth-child(3){animation-delay:.32s}.sound .music-pause{width:43px;height:43px;flex:0 0 43px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9b5bd0,#592a91);border:1px solid #d8b5ff;color:#fff;font-size:16px;box-shadow:0 0 18px #a66be65c;transition:transform .2s}.sound .music-pause:hover{transform:scale(1.08)}@keyframes fichaEq{from{height:4px}to{height:15px}}.ficha-ripple{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:1px solid rgba(209,166,239,.72);border-radius:50%;pointer-events:none;z-index:9998;animation:fichaRipple .95s ease-out forwards}@keyframes fichaRipple{to{width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0}}@media(max-width:700px){.topo{padding:12px!important;gap:8px}.topo .voltar-menu{font-size:.68rem;padding:9px 11px!important}.topo-direita{gap:6px!important}.topo-direita button{font-size:.63rem!important;padding:8px 9px!important}.sound{left:14px;bottom:14px;gap:8px}.sound .music-indicator,.sound .music-pause{height:40px}.sound .music-pause{width:40px;flex-basis:40px}}@media(prefers-reduced-motion:reduce){.ficha-nebula,.ficha-shooting-star,.sound.playing .equalizer i{animation:none!important}}</style>
 </head>
 
 
 <body data-nexus-protected>
+<canvas id="fichaSky" aria-hidden="true"></canvas><div class="ficha-nebula ficha-nebula-a"></div><div class="ficha-nebula ficha-nebula-b"></div><div class="ficha-shooting-star ficha-shooting-one"></div><div class="ficha-shooting-star ficha-shooting-two"></div>
 <script>
 (function(){
  try {
@@ -1412,25 +1413,7 @@ textarea{line-height:1.75!important}
      TOPO
 ===================================================== -->
 
-<header class="topo">
-
-    <div class="topo-esquerda">
-
-        <a href="index.html">
-            🏠 Início
-        </a>
-
-        <button
-            id="botaoMusica"
-            onclick="alternarMusica()"
-        >
-            🎸 Tocar música
-        </button>
-
-    </div>
-
-
-    <div class="topo-direita">
+<header class="topo"><div class="topo-esquerda"><a class="voltar-menu" href="index.html"><span>←</span> Voltar ao menu</a></div><div class="topo-direita">
 
         <button onclick="baixarFicha()">
             💾 Baixar ficha
@@ -1472,8 +1455,7 @@ textarea{line-height:1.75!important}
     >
 
 </audio>
-
-
+<div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música"><span id="musicPauseIcon">▶</span></button></div>
 <main class="container">
 
 
@@ -2976,51 +2958,8 @@ textarea{line-height:1.75!important}
 const musica =
     document.getElementById("musica");
 
-const botaoMusica =
-    document.getElementById("botaoMusica");
-
-let musicaTocando = false;
-
-
-function alternarMusica(){
-
-    if(!musica){
-        return;
-    }
-
-    if(!musicaTocando){
-
-        musica.volume = 0.45;
-
-        musica.play()
-        .then(() => {
-
-            musicaTocando = true;
-
-            botaoMusica.innerHTML =
-                "🔊 Música ligada";
-
-        })
-        .catch(() => {
-
-            alert(
-                "Não foi possível iniciar a música. Verifique se o arquivo MP3 está na mesma pasta da ficha."
-            );
-
-        });
-
-    }else{
-
-        musica.pause();
-
-        musicaTocando = false;
-
-        botaoMusica.innerHTML =
-            "🎸 Tocar música";
-
-    }
-
-}
+let musicaTocando=false;
+function alternarMusica(){if(!musica)return;if(musica.paused){musica.volume=.45;musica.play().then(()=>{musicaTocando=true}).catch(()=>{const l=document.getElementById("musicLabel");if(l){l.textContent="Áudio indisponível";l.hidden=false}})}else{musica.pause();musicaTocando=false}}
 
 
 /* =====================================================
@@ -4483,6 +4422,6 @@ function nexusStatus(text){const el=document.getElementById('nexusSaveStatus');i
 async function nexusSaveNow(){if(!nexusReadyToSave)return;if(nexusSaving){nexusSaveAgain=true;return}nexusSaving=true;try{await NexusAuth.saveSheet(obterDadosFicha());nexusStatus('Ficha salva na nuvem')}catch(e){console.error('Nexus cloud save:',e);nexusStatus('Falha ao salvar — verifique sua conexão')}finally{nexusSaving=false;if(nexusSaveAgain){nexusSaveAgain=false;nexusSaveNow()}}}
 function nexusScheduleSave(){if(!nexusReadyToSave)return;nexusStatus('Salvando…');clearTimeout(nexusSaveTimer);nexusSaveTimer=setTimeout(nexusSaveNow,650)}
 document.addEventListener('DOMContentLoaded',async()=>{const status=document.createElement('div');status.id='nexusSaveStatus';status.textContent='Carregando sua ficha…';status.style.cssText='position:fixed;right:14px;bottom:14px;z-index:50;padding:9px 13px;border:1px solid #c9a3ee55;border-radius:10px;background:#160d22ee;color:#e8d8fa;font:11px Manrope';document.body.append(status);try{const saved=await NexusAuth.loadSheet();if(saved)restaurarFicha(saved);nexusReadyToSave=true;status.textContent=saved?'Ficha recuperada da nuvem':'Nova ficha — salvamento automático ativo';}catch(e){console.error('Nexus cloud load:',e);status.textContent='Não foi possível carregar. Entre novamente.';return}document.addEventListener('input',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('change',e=>{if(e.target.closest('input,textarea,select'))nexusScheduleSave()});document.addEventListener('click',e=>{if(e.target.closest('.controle-efeito button,.botao-remover,.botao-nova,[onclick*="alterarEfeito"],[onclick*="novaArma"]'))nexusScheduleSave()});});
-</script></body>
+</script><script>(()=>{const a=document.getElementById("musica"),c=document.getElementById("soundControl"),l=document.getElementById("musicLabel"),b=document.getElementById("musicButton"),p=document.getElementById("musicPauseButton"),i=document.getElementById("musicPauseIcon");function sync(){const on=!a.paused&&!a.ended;c.classList.toggle("playing",on);i.textContent=on?"Ⅱ":"▶";p.setAttribute("aria-label",on?"Pausar música":"Reproduzir música");p.title=on?"Pausar música":"Reproduzir música"}b.addEventListener("click",()=>{l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))});p.addEventListener("click",async()=>{if(a.paused){a.volume=.45;i.textContent="…";try{await a.play()}catch(e){l.textContent="Não foi possível reproduzir";l.hidden=false;b.setAttribute("aria-expanded","true")}}else a.pause();sync()});a.addEventListener("play",sync);a.addEventListener("pause",sync);a.addEventListener("ended",sync);a.addEventListener("error",()=>{l.textContent="Áudio indisponível";l.hidden=false;b.setAttribute("aria-expanded","true")});sync()})();(()=>{const c=document.getElementById("fichaSky");if(!c)return;const x=c.getContext("2d");let w=0,h=0,d=1,stars=[];function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);const n=Math.min(220,Math.max(85,Math.floor(w*h/4800)));stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.55,s:.0015+Math.random()*.006,p:Math.random()*Math.PI*2}))}function draw(t){x.clearRect(0,0,w,h);for(const q of stars){const tw=.55+.45*Math.sin(t*q.s+q.p);x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle="rgba(239,220,255,"+(q.a*tw)+")";x.shadowBlur=q.r>1?9:4;x.shadowColor="#c99aff";x.fill()}x.shadowBlur=0;requestAnimationFrame(draw)}resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);document.addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,textarea,select,label"))return;const r=document.createElement("span");r.className="ficha-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",()=>r.remove(),{once:true})},{passive:true})})();</script></body>
 
 </html>
