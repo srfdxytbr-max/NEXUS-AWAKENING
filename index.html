@@ -190,6 +190,11 @@ body.guest-mode footer{min-height:46px}
 .brand .brand-name{font-family:Cinzel,serif!important;letter-spacing:.2em!important;font-size:12px!important;line-height:1.2!important;text-transform:uppercase!important}
 .brand .brand-version{display:block!important;font:600 7px Manrope,sans-serif!important;letter-spacing:.2em!important;color:#b99bd0!important;line-height:1!important;opacity:.9!important}
 @media(max-width:700px){.brand{gap:9px!important}.brand-symbol{width:35px!important;height:35px!important}.brand .brand-name{font-size:10px!important}.brand .brand-version{font-size:6px!important;letter-spacing:.16em!important}}
+</style><style id="nexus-admin-portal-style">
+.admin-portal:before{border-color:rgba(207,164,244,.42);background:linear-gradient(135deg,rgba(148,91,187,.16),rgba(30,17,45,.18))}
+.admin-portal .portal-icon{color:#e1c2ff;text-shadow:0 0 15px #b77aff88}
+.portals:has(.admin-portal:not([hidden])){flex-wrap:wrap}
+@media(max-width:700px){.portals:has(.admin-portal:not([hidden])){flex-direction:column}}
 </style></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="grain"></div>
@@ -213,6 +218,7 @@ body.guest-mode footer{min-height:46px}
 <div class="portals">
 <a class="portal" href="livro.html"><span class="portal-icon">✧</span><span class="portal-copy"><strong>Adentrar o universo</strong><small>Conheça o livro e descubra a história</small></span></a>
 <a class="portal" href="ficha.html"><span class="portal-icon">◇</span><span class="portal-copy"><strong>Forjar personagem</strong><small>Prepare sua própria jornada</small></span></a>
+<a class="portal admin-portal" data-nexus-admin hidden href="admin.html"><span class="portal-icon">✧</span><span class="portal-copy"><strong>Administrador</strong><small>Painel reservado ao Mestre</small></span></a>
 </div>
 <section class="session-countdown" aria-label="Contagem regressiva para a próxima sessão"><p>PRÓXIMA SESSÃO</p><h2>O próximo encontro</h2><div class="count-grid"><div><strong id="cd-days">00</strong><small>DIAS</small></div><div><strong id="cd-hours">00</strong><small>HORAS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTOS</small></div><div><strong id="cd-seconds">00</strong><small>SEGUNDOS</small></div></div><span>12 DE DEZEMBRO · 15:30</span></section><div class="sound" id="soundControl"><button id="musicButton" class="music-indicator" type="button" aria-label="Mostrar trilha sonora" aria-expanded="false"><span class="equalizer"><i></i><i></i><i></i></span><span id="musicLabel" hidden>Trilha sonora</span></button><button id="musicPauseButton" class="music-pause" type="button" aria-label="Reproduzir música" title="Reproduzir música"><span id="musicPauseIcon">▶</span></button></div>
 <div class="scroll-hint">O universo aguarda</div>
@@ -268,7 +274,7 @@ body.guest-mode footer{min-height:46px}
 #nexusInternalFrame{display:block;width:100%;height:100%;border:0;background:#08050f}
 </style><div id="entryTransition" aria-hidden="true"><img src="nexus-symbol.svg" alt=""><span>ATRAVESSANDO O VÉU</span></div><button id="backTop" aria-label="Voltar ao topo" type="button">↑</button>
 <audio id="musica" preload="none" loop><source src="Dark Acoustic Guitar Instrumental Beat 2018 Betrayed - Ryini Beats (youtube).mp3" type="audio/mpeg"></audio>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js?v=20261204-name-color-light2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js?v=20261206-admin1"></script>
 <script>
 (() => {
  const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,dpr,stars=[];
@@ -281,11 +287,11 @@ body.guest-mode footer{min-height:46px}
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item));}else revealItems.forEach(item=>item.classList.add('visible'));
  const transition=document.getElementById('entryTransition');
  const internalView=document.getElementById('nexusInternalView'),internalFrame=document.getElementById('nexusInternalFrame');
- function openInternal(target){if(!window.NexusAuth?.current()){location.href='login.html?next='+encodeURIComponent(target);return;}transition.classList.add('active');setTimeout(()=>{internalFrame.src=target;internalView.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>transition.classList.remove('active'));},650);}
+ async function openInternal(target){const user=await window.NexusAuth?.current();if(!user){location.href='login.html?next='+encodeURIComponent(target);return;}if(user.status!=='approved')return;if(target==='admin.html'&&!user.isAdmin)return;transition.classList.add('active');setTimeout(()=>{internalFrame.src=target;internalView.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>transition.classList.remove('active'));},450);}
  function closeInternal(){internalView.hidden=true;internalFrame.src='about:blank';document.body.style.overflow='';}
- document.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openInternal(link.getAttribute('href'));}));
+ document.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"],a[href$="admin.html"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openInternal(link.getAttribute('href'));}));
  document.querySelectorAll('[data-internal]').forEach(button=>button.addEventListener('click',()=>openInternal(button.dataset.internal)));
- internalFrame.addEventListener('load',()=>{try{const doc=internalFrame.contentDocument;doc.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();openInternal(a.getAttribute('href'));});});doc.querySelectorAll('a[href="index.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();closeInternal();});});}catch(e){}});
+ internalFrame.addEventListener('load',()=>{try{const doc=internalFrame.contentDocument;doc.querySelectorAll('a[href$="livro.html"],a[href$="ficha.html"],a[href$="admin.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();openInternal(a.getAttribute('href'));});});doc.querySelectorAll('a[href="index.html"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();closeInternal();});});}catch(e){}});
  document.querySelectorAll('a[href$="login.html"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();location.href='login.html';}));
  const backTop=document.getElementById('backTop');addEventListener('scroll',()=>backTop.classList.toggle('visible',scrollY>500),{passive:true});backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
