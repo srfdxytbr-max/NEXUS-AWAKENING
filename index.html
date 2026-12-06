@@ -141,6 +141,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(8,5,15,.48);backdrop-fil
 
  .session-countdown{margin:30px auto 4px;padding:20px 24px;width:min(470px,92vw);border:1px solid rgba(218,188,255,.2);border-radius:14px;background:rgba(18,11,29,.52);backdrop-filter:blur(12px)}.session-countdown>p{font-size:8px;letter-spacing:.3em;color:#b991df;margin:0 0 8px}.session-countdown h2{font:400 15px Cinzel,serif;letter-spacing:.08em;color:#f0e3ff;margin:0 0 16px}.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.count-grid div{padding:10px 3px;border-radius:10px;background:#b77aff0d;border:1px solid #d8baff1c}.count-grid strong{display:block;font:400 25px Cinzel,serif;color:#d8b5ff;font-variant-numeric:tabular-nums}.count-grid small{display:block;font-size:8px;letter-spacing:.12em;color:#a99bb8;margin-top:4px}.session-countdown>span{display:block;font-size:8px;letter-spacing:.18em;color:#a99bb8;margin-top:13px}@media(max-width:700px){.session-countdown{padding:16px 12px}.count-grid{gap:5px}.count-grid strong{font-size:21px}}
 
+/* O atalho administrativo nunca aparece antes da confirmação da sessão e da permissão */
+.admin-portal[hidden]{display:none!important}
+
 /* Página inicial compacta para visitantes sem sessão */
 body.guest-mode #universo,body.guest-mode #historia,body.guest-mode #cronicas,body.guest-mode .final-cta{display:none!important}
 body.guest-mode .hero{min-height:calc(100svh - 146px);padding:24px 0 28px}
@@ -204,7 +207,7 @@ body.guest-mode footer{min-height:46px}
 <header>
 <a class="brand" href="index.html" aria-label="Nexus Awakening — início">
 <img class="brand-symbol" src="nexus-symbol.svg" alt="" />
-<span class="brand-copy"><span class="brand-name">Nexus Awakening</span><small class="brand-version">VERSÃO 2.42</small></span></a>
+<span class="brand-copy"><span class="brand-name">Nexus Awakening</span><small class="brand-version">VERSÃO 2.43</small></span></a>
 <nav aria-label="Navegação principal"><a href="livro.html">O Livro</a><a href="ficha.html">Personagem</a><a data-nexus-guest class="nav-enter" href="login.html">Entrar ↗</a><button data-nexus-logout hidden type="button" class="disconnect-button">Desconectar</button></nav>
 </header>
 <main class="hero"><p id="welcomeGreeting" class="welcome-greeting" hidden></p>
