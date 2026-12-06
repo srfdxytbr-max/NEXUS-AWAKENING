@@ -1500,7 +1500,21 @@ body:after{z-index:-2!important;pointer-events:none!important}
 }
 @media(prefers-reduced-motion:reduce){.ficha-nebula,.ficha-shooting-star,.ficha-light-orb{animation:none!important}}
 </style>
-<style id="nexus-ficha-controls-save-toast">.topo{display:flex!important;align-items:center!important;justify-content:space-between!important}.topo-esquerda{margin-right:auto!important;justify-content:flex-start!important}.topo-direita{margin-left:auto!important;justify-content:flex-end!important}.topo .voltar-menu{position:relative!important;left:0!important}.sound{position:fixed!important;left:24px!important;right:auto!important;bottom:22px!important;z-index:1100!important}#nexusSaveStatus{right:20px!important;left:auto!important;bottom:20px!important}@media(max-width:700px){.topo{flex-wrap:wrap!important}.topo-esquerda{width:100%!important}.topo-direita{margin-left:auto!important}.sound{left:14px!important;bottom:14px!important}#nexusSaveStatus{right:14px!important;bottom:14px!important}}</style></head>
+<style id="nexus-ficha-controls-save-toast">.topo{display:flex!important;align-items:center!important;justify-content:space-between!important}.topo-esquerda{margin-right:auto!important;justify-content:flex-start!important}.topo-direita{margin-left:auto!important;justify-content:flex-end!important}.topo .voltar-menu{position:relative!important;left:0!important}.sound{position:fixed!important;left:24px!important;right:auto!important;bottom:22px!important;z-index:1100!important}#nexusSaveStatus{right:20px!important;left:auto!important;bottom:20px!important}@media(max-width:700px){.topo{flex-wrap:wrap!important}.topo-esquerda{width:100%!important}.topo-direita{margin-left:auto!important}.sound{left:14px!important;bottom:14px!important}#nexusSaveStatus{right:14px!important;bottom:14px!important}}</style><style id="nexus-ficha-brand-match-menu">
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+.cabecalho h1{
+ font-family:Cinzel,Georgia,serif!important;
+ font-weight:400!important;
+ letter-spacing:.19em!important;
+ text-transform:uppercase!important;
+}
+.topo-esquerda{display:flex!important;align-items:center!important;gap:15px!important}
+.ficha-brand-symbol{
+ display:block!important;width:35px!important;height:35px!important;object-fit:contain!important;
+ filter:drop-shadow(0 0 12px #b77aff80)!important;flex:0 0 auto!important
+}
+@media(max-width:700px){.ficha-brand-symbol{width:29px!important;height:29px!important}}
+</style></head>
 
 
 <body data-nexus-protected>
@@ -1519,7 +1533,7 @@ body:after{z-index:-2!important;pointer-events:none!important}
      TOPO
 ===================================================== -->
 
-<header class="topo"><div class="topo-esquerda"><a class="voltar-menu" href="index.html">Voltar ao menu</a></div><div class="topo-direita">
+<header class="topo"><div class="topo-esquerda"><img class="ficha-brand-symbol" src="nexus-symbol.svg" alt="Símbolo do Nexus Awakening"><a class="voltar-menu" href="index.html">Voltar ao menu</a></div><div class="topo-direita">
 
         <button onclick="baixarFicha()">
             💾 Baixar ficha
