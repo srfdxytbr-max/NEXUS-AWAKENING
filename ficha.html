@@ -1606,7 +1606,21 @@ input:focus,select:focus,textarea:focus{border-color:#bd91e8!important;box-shado
  #identidade .foto{width:100%!important;max-width:none!important;height:330px!important}
 }
 
-</style></head>
+</style>
+<style id="nexus-status-controls-spacing">
+/* Controles de status: mantém os botões dentro de cada linha e dá mais respiro */
+#efeitos .efeitos-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:start!important}
+#efeitos .efeitos-card{min-width:0!important;width:100%!important;box-sizing:border-box!important;padding:clamp(16px,2.2vw,22px)!important}
+#efeitos .efeito-numerico{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:14px!important;min-width:0!important;padding:13px 14px!important;margin:0 0 12px!important;box-sizing:border-box!important}
+#efeitos .efeito-numerico label{min-width:0!important;overflow-wrap:anywhere!important;line-height:1.45!important}
+#efeitos .controle-efeito{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:max-content!important;white-space:nowrap!important}
+#efeitos .controle-efeito button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;font-size:19px!important}
+#efeitos .efeito-valor{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;margin:0!important;line-height:1!important;font-variant-numeric:tabular-nums!important}
+#efeitos .efeitos-marcadores{gap:10px!important;margin-top:14px!important}
+@media(max-width:620px){#efeitos .efeitos-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}#efeitos .efeitos-card{padding:16px!important}#efeitos .efeito-numerico{gap:10px!important;padding:12px!important}#efeitos .controle-efeito{gap:6px!important}}
+@media(max-width:360px){#efeitos .efeito-numerico{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}#efeitos .controle-efeito{justify-content:flex-start!important}}
+</style>
+</head>
 
 
 <body data-nexus-protected>
