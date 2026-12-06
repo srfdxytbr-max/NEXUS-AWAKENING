@@ -190,6 +190,35 @@ body.guest-mode footer{min-height:46px}
 .brand .brand-name{font-family:Cinzel,serif!important;letter-spacing:.2em!important;font-size:12px!important;line-height:1.2!important;text-transform:uppercase!important}
 .brand .brand-version{display:block!important;font:600 7px Manrope,sans-serif!important;letter-spacing:.23em!important;color:#b99bd0!important;line-height:1!important;opacity:.9!important}
 @media(max-width:700px){header{gap:16px!important}.brand{gap:9px!important}.brand-symbol{width:29px!important;height:29px!important}.brand .brand-name{font-size:10px!important}.brand .brand-version{font-size:6px!important;letter-spacing:.18em!important}}
+</style><style id="nexus-header-breathing-room">
+/* Mais respiro no cabeçalho após a inclusão da versão */
+.wrap{width:min(1240px,calc(100% - 96px))!important}
+header{min-height:104px!important;height:auto!important;padding:16px 0!important;gap:34px!important}
+.brand{flex:0 0 auto!important;gap:16px!important;padding:5px 0!important}
+.brand-symbol{width:40px!important;height:40px!important}
+.brand-copy{gap:7px!important}
+.brand .brand-name{font-size:13px!important;letter-spacing:.18em!important}
+.brand .brand-version{font-size:8px!important;letter-spacing:.24em!important}
+header nav{flex:0 1 auto!important;gap:clamp(22px,3.4vw,46px)!important}
+header nav a{padding:15px 0!important;font-size:10px!important}
+header nav .nav-enter{padding:13px 20px!important}
+header nav .disconnect-button{margin-left:2px!important;padding:12px 18px!important}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 32px)!important}
+ header{min-height:0!important;padding:15px 0 13px!important;gap:15px!important;flex-wrap:wrap!important;align-items:center!important}
+ .brand{gap:11px!important}
+ .brand-symbol{width:34px!important;height:34px!important}
+ .brand .brand-name{font-size:11px!important;letter-spacing:.15em!important}
+ .brand .brand-version{font-size:7px!important;letter-spacing:.2em!important}
+ header nav{width:100%!important;flex:1 1 100%!important;justify-content:space-between!important;gap:12px!important;padding-top:8px!important;border-top:1px solid rgba(225,202,255,.08)!important}
+ header nav a{font-size:9px!important;padding:10px 0!important;letter-spacing:.13em!important}
+ header nav .nav-enter{padding:10px 14px!important}
+}
+@media(max-width:370px){
+ header nav{gap:7px!important}
+ header nav a{font-size:8px!important;letter-spacing:.08em!important}
+ header nav .nav-enter{padding:9px 10px!important}
+}
 </style></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="grain"></div>
