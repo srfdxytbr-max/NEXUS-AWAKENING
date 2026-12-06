@@ -184,7 +184,13 @@ body.guest-mode footer{min-height:46px}
 
 </style>
 <style id="nexus-version-style">footer .site-version{color:#9d88b2;font-size:8px;letter-spacing:.2em;white-space:nowrap;opacity:.82} @media(max-width:700px){footer{gap:10px;flex-wrap:wrap;padding:14px 0}footer .site-version{font-size:7px;letter-spacing:.12em}}</style>
-</head>
+<style id="nexus-header-version-style">
+.brand{align-items:center!important;gap:13px!important}
+.brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.brand .brand-name{font-family:Cinzel,serif!important;letter-spacing:.2em!important;font-size:12px!important;line-height:1.2!important;text-transform:uppercase!important}
+.brand .brand-version{display:block!important;font:600 7px Manrope,sans-serif!important;letter-spacing:.23em!important;color:#b99bd0!important;line-height:1!important;opacity:.9!important}
+@media(max-width:700px){header{gap:16px!important}.brand{gap:9px!important}.brand-symbol{width:29px!important;height:29px!important}.brand .brand-name{font-size:10px!important}.brand .brand-version{font-size:6px!important;letter-spacing:.18em!important}}
+</style></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="grain"></div>
 <div class="nebula a"></div><div class="nebula b"></div><div class="nebula c"></div>
@@ -193,7 +199,7 @@ body.guest-mode footer{min-height:46px}
 <header>
 <a class="brand" href="index.html" aria-label="Nexus Awakening — início">
 <img class="brand-symbol" src="nexus-symbol.svg" alt="" />
-<span>Nexus Awakening</span></a>
+<span class="brand-copy"><span class="brand-name">Nexus Awakening</span><small class="brand-version">VERSÃO 2.32</small></span></a>
 <nav aria-label="Navegação principal"><a href="livro.html">O Livro</a><a href="ficha.html">Personagem</a><a data-nexus-guest class="nav-enter" href="login.html">Entrar ↗</a><button data-nexus-logout hidden type="button" class="disconnect-button">Desconectar</button></nav>
 </header>
 <main class="hero"><p id="welcomeGreeting" class="welcome-greeting" hidden></p>
@@ -253,7 +259,7 @@ body.guest-mode footer{min-height:46px}
  <a class="cta-link" href="livro.html">Explorar o Nexus <span>↗</span></a>
 </section>
 
-<footer><span>Nexus Awakening · RPG</span><span class="sig">✦ &nbsp; O despertar começa aqui &nbsp; ✦</span><span class="site-version">VERSÃO 2.31</span></footer>
+<footer><span>Nexus Awakening · RPG</span><span class="sig">✦ &nbsp; O despertar começa aqui &nbsp; ✦</span></footer>
 </div>
 <section id="nexusInternalView" aria-label="Área interna do Nexus" hidden><iframe id="nexusInternalFrame" title="Conteúdo do Nexus"></iframe></section>
 <style>
