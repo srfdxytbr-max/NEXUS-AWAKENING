@@ -1417,6 +1417,89 @@ main.container,.topo{position:relative;z-index:3}
 @media(max-width:700px){.topo{padding:12px!important}.topo .voltar-menu{font-size:.66rem!important;padding:9px 12px!important}.sound{left:14px!important;bottom:14px!important;gap:7px}.sound .music-pause,.sound .music-indicator{height:40px!important}.sound .music-pause{width:40px!important;flex-basis:40px!important}}
 @media(prefers-reduced-motion:reduce){.ficha-nebula,.ficha-shooting-star,.ficha-light-orb,.sound.playing .equalizer i{animation:none!important}}
 </style>
+
+<style id="nexus-ficha-final-atmosphere">
+/* Fundo espacial próprio — sem GIF ou imagem de fundo */
+html,body{background:#08050f!important}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-4!important;
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(105,62,145,.34),transparent 43%),
+  radial-gradient(ellipse at 12% 42%,rgba(70,48,105,.24),transparent 37%),
+  radial-gradient(ellipse at 88% 76%,rgba(91,45,120,.25),transparent 40%),
+  radial-gradient(ellipse at 50% 100%,rgba(38,20,55,.34),transparent 54%),
+  linear-gradient(155deg,#120b1c 0%,#090610 50%,#06040a 100%)!important;
+ background-size:cover!important;background-position:center!important;animation:none!important
+}
+body:after{z-index:-2!important;pointer-events:none!important}
+#fichaSky{z-index:-3!important;opacity:1!important}
+.ficha-nebula{z-index:-2!important;opacity:.38!important;filter:blur(68px)!important}
+.ficha-shooting-star{z-index:1!important;pointer-events:none!important}
+.ficha-grain{z-index:2!important;pointer-events:none!important}
+.ficha-light-orb{z-index:1!important;pointer-events:none!important}
+.topo{
+ position:relative!important;z-index:10!important;min-height:76px!important;
+ padding:15px clamp(18px,4vw,52px)!important;
+ background:linear-gradient(180deg,rgba(9,6,14,.84),rgba(9,6,14,.34))!important;
+ border-bottom:1px solid rgba(220,190,255,.13)!important;
+ backdrop-filter:blur(18px)!important
+}
+.topo .voltar-menu{
+ display:inline-flex!important;align-items:center;gap:10px!important;
+ padding:10px 17px!important;border:1px solid rgba(220,190,255,.35)!important;
+ border-radius:999px!important;background:rgba(19,11,29,.78)!important;
+ color:#eee2fa!important;font-family:Manrope,sans-serif!important;
+ font-size:.72rem!important;letter-spacing:.08em!important;text-decoration:none!important;
+ box-shadow:0 7px 24px rgba(0,0,0,.18)!important;backdrop-filter:blur(14px)!important;
+ transition:transform .25s,border-color .25s,box-shadow .25s!important
+}
+.topo .voltar-menu:hover{transform:translateY(-2px)!important;border-color:rgba(220,190,255,.75)!important;box-shadow:0 0 25px rgba(183,122,255,.2)!important}
+.topo .voltar-menu span{color:#d8b5ff!important}
+.topo-direita{display:flex!important;align-items:center!important;gap:10px!important}
+.topo-direita button{
+ border:1px solid rgba(220,190,255,.28)!important;border-radius:999px!important;
+ background:rgba(30,18,43,.72)!important;color:#eadcf8!important;
+ font-family:Manrope,sans-serif!important;font-size:.68rem!important;
+ letter-spacing:.04em!important;padding:10px 15px!important;backdrop-filter:blur(12px)!important
+}
+.topo-direita button:hover{background:rgba(91,53,119,.65)!important;border-color:rgba(220,190,255,.65)!important;box-shadow:0 0 22px rgba(183,122,255,.16)!important}
+.container{position:relative!important;z-index:3!important}
+.cabecalho{position:relative;padding:24px 0 30px!important}
+.cabecalho:before,.cabecalho:after{
+ content:"✦";position:absolute;top:46%;color:rgba(210,174,244,.55);
+ font-size:12px;text-shadow:0 0 16px rgba(196,139,238,.8)
+}
+.cabecalho:before{left:calc(50% - 145px)}.cabecalho:after{right:calc(50% - 145px)}
+.secao{box-shadow:0 24px 70px rgba(0,0,0,.34),0 0 35px rgba(105,57,139,.08),inset 0 1px rgba(255,255,255,.035)!important}
+.secao h2{display:flex;align-items:center;gap:13px}
+.secao h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(192,129,218,.22),transparent)}
+.sound{
+ position:fixed!important;left:24px!important;right:auto!important;bottom:22px!important;
+ z-index:1100!important;display:flex!important;align-items:center!important;gap:9px!important;margin:0!important
+}
+.sound .music-indicator{
+ min-width:44px!important;height:44px!important;padding:0 13px!important;
+ border-radius:999px!important;background:rgba(18,11,29,.84)!important;
+ border:1px solid rgba(220,190,255,.42)!important;backdrop-filter:blur(16px)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.34)!important
+}
+.sound .music-pause{
+ width:44px!important;height:44px!important;flex:0 0 44px!important;
+ border-radius:50%!important;background:linear-gradient(145deg,#a568d4,#582a91)!important;
+ border:1px solid #dec0ff!important;box-shadow:0 0 20px rgba(166,107,230,.42)!important
+}
+.sound .music-indicator:hover,.sound .music-pause:hover{transform:translateY(-2px)!important;box-shadow:0 0 27px rgba(183,122,255,.28)!important}
+@media(max-width:700px){
+ .topo{padding:12px!important;min-height:64px!important;gap:8px!important}
+ .topo .voltar-menu{font-size:.65rem!important;padding:9px 12px!important}
+ .topo-direita{gap:6px!important}.topo-direita button{font-size:.6rem!important;padding:8px 9px!important}
+ .sound{left:14px!important;bottom:14px!important;gap:7px!important}
+ .sound .music-indicator,.sound .music-pause{height:40px!important}
+ .sound .music-pause{width:40px!important;flex-basis:40px!important}
+ .cabecalho:before{left:calc(50% - 112px)}.cabecalho:after{right:calc(50% - 112px)}
+}
+@media(prefers-reduced-motion:reduce){.ficha-nebula,.ficha-shooting-star,.ficha-light-orb{animation:none!important}}
+</style>
 </head>
 
 
