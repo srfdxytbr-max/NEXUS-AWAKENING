@@ -67,7 +67,8 @@ function watchAchievementAwards(userId){
 }
 async function loadPlayer(){
  const u=await NexusAuth.current();if(!u||u.status!=='approved')return;
- watchAchievementAwards(u.id);\n const {data:p}=await NexusDB.from('nexus_user_preferences').select('*').eq('user_id',u.id).maybeSingle();if(p)prefs=p;
+ watchAchievementAwards(u.id);
+ const {data:p}=await NexusDB.from('nexus_user_preferences').select('*').eq('user_id',u.id).maybeSingle();if(p)prefs=p;
  if(!u.isAdmin)await award('first_login');
  const {data:anns}=await NexusDB.from('nexus_announcements').select('id,title,message,published_at').eq('is_active',true).or('target_user_id.is.null,target_user_id.eq.'+u.id).order('published_at',{ascending:false}).limit(8);
  if(prefs.show_announcements&&anns?.length){const storedSeen=getSeenAnnouncementIds(u.id);const a=anns.find(x=>!storedSeen.has(x.id)&&!seenAnnouncements.has(x.id));if(a){rememberAnnouncement(u.id,a.id);let el=document.getElementById('nexusAnnouncementToast');if(!el){el=document.createElement('div');el.id='nexusAnnouncementToast';document.body.append(el)}const strong=document.createElement('strong');strong.textContent=a.title;const span=document.createElement('span');span.textContent=a.message;const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>{el.style.display='none';el.remove()};el.replaceChildren(strong,span,close);el.style.display='block';setTimeout(()=>{if(el.isConnected){el.style.display='none';el.remove()}},6000)}}
