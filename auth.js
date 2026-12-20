@@ -36,9 +36,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
 setTimeout(()=>{el.classList.remove('show');el.classList.add('hide');setTimeout(()=>{showing=false;runQueue()},340)},4000)}
 async function award(key){try{const d=await NexusAuth.adminRequest('award_automatic',{trigger_key:key});if(d?.awarded&&d.achievement)popup(d.achievement)}catch(e){console.warn('Nexus achievement:',e)}}
 async function loadPlayer(){
- const u=await NexusAuth.current();if(!u||u.status!=='approved'||u.isAdmin)return;
+ const u=await NexusAuth.current();if(!u||u.status!=='approved')return;
  const {data:p}=await NexusDB.from('nexus_user_preferences').select('*').eq('user_id',u.id).maybeSingle();if(p)prefs=p;
- await award('first_login');
+ if(!u.isAdmin)await award('first_login');
  const {data:anns}=await NexusDB.from('nexus_announcements').select('id,title,message,published_at').eq('is_active',true).or('target_user_id.is.null,target_user_id.eq.'+u.id).order('published_at',{ascending:false}).limit(8);
  if(prefs.show_announcements&&anns?.length){const a=anns.find(x=>!seenAnnouncements.has(x.id));if(a){seenAnnouncements.add(a.id);let el=document.getElementById('nexusAnnouncementToast');if(!el){el=document.createElement('div');el.id='nexusAnnouncementToast';document.body.append(el)}const strong=document.createElement('strong');strong.textContent=a.title;const span=document.createElement('span');span.textContent=a.message;const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>el.remove();el.replaceChildren(strong,span,close);el.style.display='block'}}
  const tools=document.createElement('div');tools.id='nexusPlayerTools';const achBtn=document.createElement('button');achBtn.textContent='🏆 Conquistas';achBtn.onclick=()=>openModal('achievements');const settingsBtn=document.createElement('button');settingsBtn.textContent='⚙ Configurações';settingsBtn.onclick=()=>openModal('settings');tools.append(achBtn,settingsBtn);document.body.append(tools);
