@@ -14,12 +14,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Nexus: conquistas, anúncios do Mestre e preferências individuais */
 (()=>{const css=`
-#nexusPlayerTools{position:static;display:inline-flex;align-items:center;gap:22px;margin-left:4px;font:inherit}
-#nexusPlayerTools button{position:relative;border:0;background:transparent;color:#c9bdd6;border-radius:0;padding:12px 0;cursor:pointer;box-shadow:none;font:inherit;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}
-#nexusPlayerTools button:after{content:'';position:absolute;left:0;bottom:4px;width:0;height:1px;background:#d8b5ff;transition:width .35s}
-#nexusPlayerTools button:hover{color:#fff;background:transparent;box-shadow:none;transform:none}
-#nexusPlayerTools button:hover:after{width:100%}
-#nexusPlayerTools button:focus-visible{outline:1px solid #e1c4ff;outline-offset:4px}
+#nexusPlayerTools{display:contents}
+#nexusPlayerTools .portal{font-family:inherit;background:transparent;border-radius:0;cursor:pointer;}
+#nexusPlayerTools .portal:focus-visible{outline:1px solid #e1c4ff;outline-offset:4px}
+@media(max-width:700px){#nexusPlayerTools{display:contents}}
 #nexusPlayerModal #npSave{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 18px;border:1px solid rgba(210,174,255,.42);border-radius:10px;background:linear-gradient(135deg,rgba(95,54,125,.55),rgba(29,17,43,.94));color:#f0e3ff;font:600 11px Manrope,sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
 #nexusPlayerModal #npSave:hover{background:linear-gradient(135deg,rgba(126,75,163,.72),rgba(39,23,56,.98));border-color:#d8b5ff;box-shadow:0 0 22px rgba(183,122,255,.2);transform:translateY(-1px)}
 #nexusPlayerModal #npSave:disabled{opacity:.6;cursor:wait;transform:none}
@@ -57,7 +55,7 @@ async function loadPlayer(){
  if(!u.isAdmin)await award('first_login');
  const {data:anns}=await NexusDB.from('nexus_announcements').select('id,title,message,published_at').eq('is_active',true).or('target_user_id.is.null,target_user_id.eq.'+u.id).order('published_at',{ascending:false}).limit(8);
  if(prefs.show_announcements&&anns?.length){const a=anns.find(x=>!seenAnnouncements.has(x.id));if(a){seenAnnouncements.add(a.id);let el=document.getElementById('nexusAnnouncementToast');if(!el){el=document.createElement('div');el.id='nexusAnnouncementToast';document.body.append(el)}const strong=document.createElement('strong');strong.textContent=a.title;const span=document.createElement('span');span.textContent=a.message;const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>el.remove();el.replaceChildren(strong,span,close);el.style.display='block'}}
- const tools=document.createElement('div');tools.id='nexusPlayerTools';const achBtn=document.createElement('button');achBtn.textContent='🏆 Conquistas';achBtn.onclick=()=>openModal('achievements');const settingsBtn=document.createElement('button');settingsBtn.textContent='⚙ Configurações';settingsBtn.onclick=()=>openModal('settings');tools.append(achBtn,settingsBtn);const playerNav=document.querySelector('header nav,header .topo-direita');if(playerNav){playerNav.append(tools)}else{const portal=document.querySelector('a.home-portal');if(portal){portal.insertAdjacentElement('afterend',tools)}else{document.body.append(tools)}}
+ const tools=document.createElement('span');tools.id='nexusPlayerTools';const makePortal=(icon,title,subtitle,action)=>{const b=document.createElement('button');b.type='button';b.className='portal';b.innerHTML='<span class="portal-icon">'+icon+'</span><span class="portal-copy"><strong>'+title+'</strong><small>'+subtitle+'</small></span>';b.onclick=action;return b};tools.append(makePortal('🏆','Conquistas','Veja suas conquistas',()=>openModal('achievements')),makePortal('⚙','Configurações','Personalize sua experiência',()=>openModal('settings')));const portalGroup=document.querySelector('.portals');if(portalGroup){portalGroup.append(tools)}else{document.body.append(tools)}
 }
 function openModal(mode){let modal=document.getElementById('nexusPlayerModal');if(!modal){modal=document.createElement('div');modal.id='nexusPlayerModal';document.body.append(modal)}modal.classList.add('open');modal.innerHTML='<div class="np-card"><button class="np-close">Fechar ×</button><div class="np-content"></div></div>';modal.querySelector('.np-close').onclick=()=>modal.classList.remove('open');const box=modal.querySelector('.np-content');
  if(mode==='achievements'){box.innerHTML='<h2>Conquistas</h2><div>Carregando…</div>';Promise.all([
