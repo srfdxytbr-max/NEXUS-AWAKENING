@@ -52,10 +52,22 @@ function runQueue(){if(showing||!queue.length)return;showing=true;const a=queue.
 el.classList.remove('show','hide');el.replaceChildren();const img=document.createElement('img');img.src=a.image_url||'nexus-symbol.svg';img.alt='';const copy=document.createElement('div');const title=document.createElement('strong');title.textContent='Conquista recebida';const name=document.createElement('div');name.textContent=a.title;name.style.cssText='font:15px Cinzel,serif;color:#e6caff;margin-top:5px';copy.append(title,name);el.append(img,copy);
 requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
 setTimeout(()=>{el.classList.remove('show');el.classList.add('hide');setTimeout(()=>{showing=false;runQueue()},340)},4000)}
-async function award(key){try{const d=await NexusAuth.adminRequest('award_automatic',{trigger_key:key});if(d?.awarded&&d.achievement)popup(d.achievement)}catch(e){console.warn('Nexus achievement:',e)}}
+async function award(key){try{await NexusAuth.adminRequest('award_automatic',{trigger_key:key})}catch(e){console.warn('Nexus achievement:',e)}}
+const notifiedAchievementIds=new Set();
+function watchAchievementAwards(userId){
+ try{
+  NexusDB.channel('nexus-achievement-awards-'+userId)
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'nexus_player_achievements',filter:'user_id=eq.'+userId},async payload=>{
+    const row=payload.new;if(!row?.achievement_id||notifiedAchievementIds.has(row.id))return;
+    notifiedAchievementIds.add(row.id);
+    const {data:a,error}=await NexusDB.from('nexus_achievements').select('id,title,description,image_url').eq('id',row.achievement_id).maybeSingle();
+    if(!error&&a)popup(a);
+   }).subscribe();
+ }catch(e){console.warn('Nexus achievement notifications:',e)}
+}
 async function loadPlayer(){
  const u=await NexusAuth.current();if(!u||u.status!=='approved')return;
- const {data:p}=await NexusDB.from('nexus_user_preferences').select('*').eq('user_id',u.id).maybeSingle();if(p)prefs=p;
+ watchAchievementAwards(u.id);\n const {data:p}=await NexusDB.from('nexus_user_preferences').select('*').eq('user_id',u.id).maybeSingle();if(p)prefs=p;
  if(!u.isAdmin)await award('first_login');
  const {data:anns}=await NexusDB.from('nexus_announcements').select('id,title,message,published_at').eq('is_active',true).or('target_user_id.is.null,target_user_id.eq.'+u.id).order('published_at',{ascending:false}).limit(8);
  if(prefs.show_announcements&&anns?.length){const storedSeen=getSeenAnnouncementIds(u.id);const a=anns.find(x=>!storedSeen.has(x.id)&&!seenAnnouncements.has(x.id));if(a){rememberAnnouncement(u.id,a.id);let el=document.getElementById('nexusAnnouncementToast');if(!el){el=document.createElement('div');el.id='nexusAnnouncementToast';document.body.append(el)}const strong=document.createElement('strong');strong.textContent=a.title;const span=document.createElement('span');span.textContent=a.message;const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>{el.style.display='none';el.remove()};el.replaceChildren(strong,span,close);el.style.display='block';setTimeout(()=>{if(el.isConnected){el.style.display='none';el.remove()}},6000)}}
