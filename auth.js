@@ -20,16 +20,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #nexusPlayerModal.open{display:grid}#nexusPlayerModal .np-card{width:min(620px,100%);max-height:85vh;overflow:auto;background:#120b1f;border:1px solid #b98be855;border-radius:16px;padding:22px;box-shadow:0 25px 90px #000b}
 #nexusPlayerModal h2{font:22px Cinzel,serif;margin:0 0 18px}#nexusPlayerModal .np-close{float:right;background:none;border:1px solid #b98be866;color:#f6efff;border-radius:8px;padding:7px 10px}
 .np-ach{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #b98be822;align-items:center}.np-ach img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#21142f}.np-ach p{margin:4px 0;color:#bcaecc;line-height:1.5}
-#nexusAchievementToast{position:fixed;top:18px;right:18px;z-index:11000;width:min(360px,calc(100vw - 36px));background:linear-gradient(120deg,#151020f5,#26163bf5);border:1px solid #b98be899;border-radius:13px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 45px #0009;opacity:0;transform:translateY(-16px);transition:.25s;pointer-events:none;color:#fff;font:12px Manrope,sans-serif}
-#nexusAchievementToast.show{opacity:1;transform:translateY(0)}#nexusAchievementToast img{width:52px;height:52px;object-fit:cover;border-radius:9px;background:#291b38}
+#nexusAchievementToast{position:fixed;top:18px;right:18px;z-index:11000;width:min(360px,calc(100vw - 36px));background:linear-gradient(120deg,#151020f5,#26163bf5);border:1px solid #b98be899;border-radius:13px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 28px #0007;opacity:0;transform:translate3d(115%,0,0);transition:transform 320ms cubic-bezier(.2,.75,.25,1),opacity 220ms ease;will-change:transform,opacity;pointer-events:none;color:#fff;font:12px Manrope,sans-serif}
+#nexusAchievementToast.show{opacity:1;transform:translate3d(0,0,0)}
+#nexusAchievementToast.hide{opacity:0;transform:translate3d(115%,0,0)}
+#nexusAchievementToast img{width:52px;height:52px;object-fit:cover;border-radius:9px;background:#291b38}
 #nexusAnnouncementToast{position:fixed;top:0;left:0;right:0;z-index:10500;padding:13px 18px;background:linear-gradient(100deg,#251339f5,#100b1cf5);border-bottom:1px solid #c9a0ef88;color:#fff;font:12px Manrope,sans-serif;display:none;text-align:center}
 #nexusAnnouncementToast strong{display:block;color:#e4caff;font:14px Cinzel,serif;margin-bottom:4px}
 #nexusAnnouncementToast button{margin-left:12px;background:none;border:1px solid #c9a0ef88;color:#fff;border-radius:7px;padding:5px 9px}
 `;const st=document.createElement('style');st.textContent=css;document.head.append(st);
 let queue=[],showing=false,prefs={show_announcements:true,show_achievement_popups:true},seenAnnouncements=new Set();
-function popup(a){queue.push(a);runQueue()}
+function popup(a){if(!prefs.show_achievement_popups)return;queue.push(a);runQueue()}
 function runQueue(){if(showing||!queue.length)return;showing=true;const a=queue.shift();let el=document.getElementById('nexusAchievementToast');if(!el){el=document.createElement('div');el.id='nexusAchievementToast';document.body.append(el)}
-el.innerHTML='';const img=document.createElement('img');img.src=a.image_url||'nexus-symbol.svg';img.alt='';const copy=document.createElement('div');const title=document.createElement('strong');title.textContent='Conquista recebida';const name=document.createElement('div');name.textContent=a.title;name.style.cssText='font:15px Cinzel,serif;color:#e6caff;margin-top:5px';copy.append(title,name);el.append(img,copy);if(prefs.show_achievement_popups){el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{showing=false;runQueue()},260)},4000)}else{showing=false;runQueue()}}
+el.classList.remove('show','hide');el.replaceChildren();const img=document.createElement('img');img.src=a.image_url||'nexus-symbol.svg';img.alt='';const copy=document.createElement('div');const title=document.createElement('strong');title.textContent='Conquista recebida';const name=document.createElement('div');name.textContent=a.title;name.style.cssText='font:15px Cinzel,serif;color:#e6caff;margin-top:5px';copy.append(title,name);el.append(img,copy);
+requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+setTimeout(()=>{el.classList.remove('show');el.classList.add('hide');setTimeout(()=>{showing=false;runQueue()},340)},4000)}
 async function award(key){try{const d=await NexusAuth.adminRequest('award_automatic',{trigger_key:key});if(d?.awarded&&d.achievement)popup(d.achievement)}catch(e){console.warn('Nexus achievement:',e)}}
 async function loadPlayer(){
  const u=await NexusAuth.current();if(!u||u.status!=='approved'||u.isAdmin)return;
